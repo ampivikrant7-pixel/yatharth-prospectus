@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yatharth Group of Institutions — Prospectus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2A3F;
+    --navy-2:#16394F;
+    --teal:#146B63;
+    --teal-dark:#0C4C46;
+    --amber:#E8A33D;
+    --amber-dark:#C6811E;
+    --paper:#F5F3EC;
+    --card:#FFFFFF;
+    --ink:#1B1B18;
+    --muted:#5B6570;
+    --line:#DDD8CB;
+    --radius:14px;
+    --stripe: repeating-linear-gradient(135deg, var(--amber) 0 14px, var(--navy) 14px 28px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Hind',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk','Hind',sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  [lang-active="hi"] h1, [lang-active="hi"] h2, [lang-active="hi"] h3, [lang-active="hi"] .disp{
+    font-family:'Hind',sans-serif;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--amber); outline-offset:2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- Hazard stripe (signature accent, used once) ---------- */
+  .hazard-bar{ height:8px; background:var(--stripe); }
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--navy);
+    color:#fff;
+    position:sticky; top:0; z-index:40;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff;}
+  .brand svg{flex-shrink:0;}
+  .brand-name{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.15rem; line-height:1.1;}
+  [lang-active="hi"] .brand-name{font-family:'Hind',sans-serif;}
+  .brand-tag{font-size:0.68rem; letter-spacing:0.06em; color:#B9CBD4; text-transform:uppercase;}
+  nav{display:flex; align-items:center; gap:22px;}
+  nav a{
+    text-decoration:none; color:#DCE6EA; font-size:0.92rem; font-weight:500;
+    padding:6px 2px; border-bottom:2px solid transparent;
+  }
+  nav a:hover{color:#fff; border-bottom-color:var(--amber);}
+  .lang-toggle{
+    display:flex; background:rgba(255,255,255,0.08); border-radius:999px; padding:3px;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .lang-toggle button{
+    background:transparent; border:none; color:#DCE6EA; padding:6px 14px; border-radius:999px;
+    font-size:0.82rem; font-weight:600;
+  }
+  .lang-toggle button.active{background:var(--amber); color:var(--navy);}
+  .navbtn{display:none; background:transparent; border:1px solid rgba(255,255,255,0.3); color:#fff; padding:7px 10px; border-radius:8px;}
+  @media (max-width:860px){
+    nav.mainnav{display:none;}
+    .navbtn{display:inline-flex;}
+    nav.mainnav.open{
+      display:flex; flex-direction:column; gap:2px; width:100%;
+      background:var(--navy-2); padding:10px 4px; margin-top:8px; border-radius:10px;
+    }
+    nav.mainnav.open a{padding:10px 12px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--navy); color:#fff; padding:56px 0 46px;
+    background-image: radial-gradient(circle at 85% 10%, rgba(20,107,99,0.55), transparent 55%);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .badge{
+    font-size:0.72rem; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);
+    padding:6px 11px; border-radius:999px; color:#CFE3E0;
+  }
+  .hero h1{font-size:clamp(2rem,4.2vw,3.1rem); font-weight:700; line-height:1.08; margin-bottom:16px;}
+  .hero h1 span{color:var(--amber);}
+  .hero p.lead{color:#C7D3D8; font-size:1.05rem; max-width:52ch; margin-bottom:26px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:13px 22px; border-radius:9px;
+    font-weight:600; font-size:0.95rem; text-decoration:none; border:1px solid transparent;
+  }
+  .btn-amber{background:var(--amber); color:var(--navy);}
+  .btn-amber:hover{background:var(--amber-dark);}
+  .btn-outline{border-color:rgba(255,255,255,0.35); color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,0.08);}
+
+  .hero-card{
+    background:var(--card); border-radius:var(--radius); padding:22px; color:var(--ink);
+    box-shadow:0 20px 40px -14px rgba(0,0,0,0.4);
+  }
+  .hero-card .stat-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .stat{padding:14px; border:1px solid var(--line); border-radius:10px; background:#FBFAF6;}
+  .stat b{display:block; font-family:'Space Grotesk',sans-serif; font-size:1.7rem; color:var(--teal-dark);}
+  [lang-active="hi"] .stat b{font-family:'Hind',sans-serif;}
+  .stat span{font-size:0.78rem; color:var(--muted);}
+  .hero-card-foot{margin-top:14px; font-size:0.82rem; color:var(--muted); display:flex; gap:8px; align-items:flex-start;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:56px 0;}
+  .eyebrow{
+    font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--teal-dark); margin-bottom:8px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--amber); display:inline-block;}
+  .sec-title{font-size:clamp(1.5rem,2.6vw,2.1rem); font-weight:700; margin-bottom:10px;}
+  .sec-sub{color:var(--muted); max-width:64ch; margin-bottom:30px;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px;}
+  .about-card h3{font-size:1.05rem; margin-bottom:8px; color:var(--teal-dark);}
+  .about-card p{color:var(--muted); font-size:0.94rem;}
+  .cert-list{list-style:none; margin:0; padding:0; display:grid; gap:10px;}
+  .cert-list li{
+    display:flex; gap:10px; align-items:flex-start; font-size:0.92rem;
+    background:#FBFAF6; border:1px solid var(--line); padding:10px 12px; border-radius:9px;
+  }
+  .cert-list svg{flex-shrink:0; margin-top:2px;}
+
+  /* ---------- Filter bar ---------- */
+  .filter-bar{
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    margin-bottom:26px;
+  }
+  .cat-pills{display:flex; gap:8px; flex-wrap:wrap;}
+  .pill{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    padding:8px 14px; border-radius:999px; font-size:0.85rem; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+  .pill.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .pill .count{
+    background:rgba(0,0,0,0.08); border-radius:999px; padding:1px 7px; font-size:0.72rem;
+  }
+  .pill.active .count{background:rgba(255,255,255,0.2);}
+  .search-box{
+    display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:9px 14px; min-width:220px;
+  }
+  .search-box input{border:none; outline:none; background:transparent; font-size:0.9rem; width:100%; color:var(--ink); font-family:'Hind',sans-serif;}
+
+  /* ---------- Course cards (ticket style) ---------- */
+  .course-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;}
+  .course-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .course-card:hover{transform:translateY(-3px); box-shadow:0 14px 28px -16px rgba(15,42,63,0.35);}
+  .course-top{padding:18px 18px 14px;}
+  .cat-tag{
+    display:inline-flex; align-items:center; gap:6px; font-size:0.7rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.05em; padding:4px 9px; border-radius:6px;
+    margin-bottom:10px;
+  }
+  .course-title{font-size:1.05rem; font-weight:700; line-height:1.3; margin-bottom:4px; font-family:'Space Grotesk',sans-serif;}
+  [lang-active="hi"] .course-title{font-family:'Hind',sans-serif;}
+  .stub{
+    position:relative; border-top:1px dashed var(--line); padding:14px 18px;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#FBFAF6;
+  }
+  .stub::before, .stub::after{
+    content:""; position:absolute; top:-9px; width:18px; height:18px; border-radius:50%;
+    background:var(--paper); border:1px solid var(--line);
+  }
+  .stub::before{left:-9px;}
+  .stub::after{right:-9px;}
+  .stub div b{display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:600; margin-bottom:2px;}
+  .stub div span{font-size:0.92rem; font-weight:700; color:var(--navy);}
+  .course-foot{padding:12px 18px 18px; margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .elig{font-size:0.8rem; color:var(--muted);}
+  .expand-btn{
+    background:var(--teal); color:#fff; border:none; padding:9px 14px; border-radius:8px;
+    font-size:0.82rem; font-weight:600; white-space:nowrap;
+  }
+  .expand-btn:hover{background:var(--teal-dark);}
+
+  .empty-state{
+    text-align:center; padding:50px 20px; color:var(--muted); border:1px dashed var(--line);
+    border-radius:var(--radius); background:var(--card);
+  }
+
+  .more-note{
+    margin-top:28px; text-align:center; font-size:0.88rem; color:var(--muted);
+    border-top:1px dashed var(--line); padding-top:20px;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(15,26,34,0.6); display:none;
+    align-items:flex-start; justify-content:center; padding:32px 16px; z-index:100; overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--card); max-width:640px; width:100%; border-radius:16px; overflow:hidden;
+    margin-top:20px;
+  }
+  .modal-head{padding:22px 24px; color:#fff; position:relative;}
+  .modal-head h3{font-size:1.3rem; font-family:'Space Grotesk',sans-serif;}
+  [lang-active="hi"] .modal-head h3{font-family:'Hind',sans-serif;}
+  .modal-close{
+    position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.15); border:none;
+    color:#fff; width:32px; height:32px; border-radius:50%; font-size:1.1rem; line-height:1;
+  }
+  .modal-close:hover{background:rgba(255,255,255,0.28);}
+  .modal-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .modal-stats div{background:var(--card); padding:14px 16px;}
+  .modal-stats div b{display:block; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:3px;}
+  .modal-stats div span{font-size:0.95rem; font-weight:700; color:var(--navy);}
+  .modal-body{padding:22px 24px 26px;}
+  .modal-body h4{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal-dark); margin-bottom:12px;}
+  .module{margin-bottom:12px; padding-left:16px; border-left:3px solid var(--amber);}
+  .module b{display:block; font-size:0.92rem; margin-bottom:2px;}
+  .module span{font-size:0.85rem; color:var(--muted);}
+  .modal-cta{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;}
+
+  /* ---------- Admission steps ---------- */
+  .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; position:relative;}
+  .step-num{
+    width:30px; height:30px; border-radius:8px; background:var(--navy); color:var(--amber);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem;
+    margin-bottom:12px; font-family:'Space Grotesk',sans-serif;
+  }
+  .step h4{font-size:0.95rem; margin-bottom:6px;}
+  .step p{font-size:0.82rem; color:var(--muted);}
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{background:var(--navy); color:#fff;}
+  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-item{display:flex; gap:12px; margin-bottom:18px; align-items:flex-start;}
+  .contact-item svg{flex-shrink:0; margin-top:2px; color:var(--amber);}
+  .contact-item b{display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#9FB4BE; margin-bottom:3px;}
+  .contact-item span, .contact-item a{font-size:0.95rem; color:#EAF0F1; text-decoration:none;}
+  .contact-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:var(--radius); padding:24px;
+  }
+  .contact-card h3{margin-bottom:14px; font-size:1.05rem;}
+  .contact-card .btn{width:100%; justify-content:center; margin-bottom:10px;}
+
+  footer{background:var(--navy-2); color:#9FB4BE; padding:22px 0; font-size:0.82rem; text-align:center;}
+
+  /* ---- Readability scale-up ---- */
+  body{font-size:17.5px;}
+  .brand-name{font-size:1.28rem;}
+  .brand-tag{font-size:0.76rem;}
+  nav a{font-size:1.02rem;}
+  .badge{font-size:0.8rem; padding:7px 13px;}
+  .hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);}
+  .hero p.lead{font-size:1.18rem; max-width:56ch;}
+  .btn{font-size:1.02rem; padding:14px 24px;}
+  .stat b{font-size:1.9rem;}
+  .stat span{font-size:0.86rem;}
+  .hero-card-foot{font-size:0.92rem;}
+  .eyebrow{font-size:0.82rem;}
+  .sec-title{font-size:clamp(1.65rem,2.8vw,2.3rem);}
+  .sec-sub{font-size:1.12rem;}
+  .about-card h3{font-size:1.15rem;}
+  .about-card p{font-size:1.02rem;}
+  .cert-list li{font-size:1rem; padding:12px 14px;}
+  .course-title{font-size:1.15rem;}
+  .stub div b{font-size:0.74rem;}
+  .stub div span{font-size:1.02rem;}
+  .elig{font-size:0.88rem;}
+  .expand-btn{font-size:0.88rem; padding:10px 15px;}
+  .pill{font-size:0.92rem; padding:9px 15px;}
+  .search-box input{font-size:0.98rem;}
+  .modal-head h3{font-size:1.45rem;}
+  .modal-stats div span{font-size:1.05rem;}
+  .module b{font-size:1rem;}
+  .module span{font-size:0.92rem;}
+  .step h4{font-size:1.02rem;}
+  .step p{font-size:0.9rem;}
+  .contact-item span, .contact-item a{font-size:1.02rem;}
+  .contact-card h3{font-size:1.15rem;}
+  footer{font-size:0.9rem;}
+
+  /* ---- Leadership strip ---- */
+  .leadership-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px;}
+  @media (max-width:860px){.leadership-strip{grid-template-columns:1fr;}}
+  .lead-card{display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px;}
+  .lead-avatar{width:52px; height:52px; border-radius:50%; background:var(--navy); color:var(--amber); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem; flex-shrink:0;}
+  .lead-card.chairman .lead-avatar{background:var(--amber); color:var(--navy);}
+  .lead-name{font-weight:700; font-size:1.02rem; color:var(--navy);}
+  .lead-role{font-size:0.85rem; color:var(--muted); margin-top:1px;}
+
+  /* ---- Training & campus life illustrations ---- */
+  .training-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){.training-grid{grid-template-columns:1fr;}}
+  .training-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .training-card svg{display:block; width:100%; height:auto;}
+  .training-caption{padding:16px 18px;}
+  .training-caption h4{font-size:1.05rem; margin-bottom:4px; color:var(--navy); font-family:'Space Grotesk',sans-serif;}
+  [lang-active="hi"] .training-caption h4{font-family:'Hind',sans-serif;}
+  .training-caption p{font-size:0.92rem; color:var(--muted); margin:0;}
+
+  .credit-line{margin-top:8px; font-size:0.8rem; color:#7E93A0;}
+
+</style>
+</head>
+<body lang-active="en">
+
+<header>
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACMCAYAAACuwEE+AAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAABSb0lEQVR42u2ddXxd5f3H30euS3LjLk2b1Ju6txRa3B2G+5gy2NhvsME2ZGwwYcwYg+HuWrRQ96aepm2kSeN2c/2ec57fH1dISw1oSxk8r1deoeTKOc/5PF//fr6SEELw7fp2HeCSv92Cb9e3gPl2fQuYw71E/OfbtetSv0kAQIj4b0ACCUCSYr93W9LePif+GUIIJCn2Kmkvn/G/uKT/VaNXCIERf6iyJO33tVFdR9MNooaObhix9yKhyBImRcGkKJjVfZ8vQwiEEMiSlATTt4A5klVI/FZ2B4huGHT5/XT0+egJBAlGIhjCSMoRgUiCRAiI6hq6EQOcEf//iR8JCZOqYDOZcFmtpDsdZLldZLpcKLL8GQD9r0mgrzVgkqoh/lASKxiNsqOzi/qOTtr7+ghFNcyqQqrdTqbbRbrDgctmxW42YzWZMCnKAX2fbhiEolG8oRD+UBjdMOgJBOnw9dHu9aEqMlluF4VpaRSlp+OwmD+jyr7u4PlaAsbYgyRp8/axpbWVxq4uQlENj91OQZqHvNRUclNT9vuZ7X0+orpGttvNitp6gtEINrOZTJeLAZkZe3zPa6ur6PD5GJiVxfTygXQHAtS2d9DY1U2n349ZUchP81CRk0Nev2sw9iIJvwXMIQBK/03u8PlY19hEQ2cXiiRTmOZhYHYW+Z7UXd4X0TSWbq/FZjYzrqQYATy5eCn1HZ384pQTkYDrHn2SFJuVe849i6Ib/48RBXkMyMxkS2sr+Z5UHrr8kqQx3NTdw3H3/QW7xcL40mJqWtoIRaM8/71ryUlxJ7+3pdfLlpZWGjo70QyDgjQPIwryyXa793pP33pJBxEosiRhCMHq+gbW7mgCBIOyszl19Cg8dvsejdkPN1Vz28uvMbwgn61t7VhNKq/+8Hp2dHWzZHstCAGShNNqwRQ3ak2KwgkjhzOzopznl6/kgQ/m8c9LdEyKiiTBr15+jWy3mw9v/knyu87/x7+59KH/8vZPfkAgEkE3DHJS3HEADaIvFGJD007eXb8RgMG5OYwuLkKN2z1fF+CoXxeg+MMRFmypobajg4FZWZw/cRw286c2QqfPz9vr1rN0Wy0ra+v4wZyjOXPsGK579EnuO/9sTh09Ct0wGH3bnTy9dDkVOdl8Ur0lafsUeDxsbWsDwGoy8f6GzVQ3txKMRnj86ssxq2rS6F26vY5bTjkB3TDwRyLYTSauPWoG5/z9QSRJ4s2qddzywsscNWQwlYUFzB42hMG5OUwqG8CksgG0efuobmnhsQWLKUz3MHHAANw269cCOPKRCpSEju8LhXhtdRUPz19Iqt3GZdOmkO508PiipWxvb0czDFbVNTDmtjtYXb+DS6dO4uhhQ7jj9bfZ0d2FLgSnjh4FgCLLHD2kgqqGRipysllZ30Cbtw9DCJZuq0U3Yt+7s6eXG4+fzV8vOp+HLr+Ek0aN2OX6clNTmL9lK4os47ZaURWFpbW1pDkcSMCTi5dx6uhKfn7icXT5/fzuzXfoDQZjHpdh4LZZsZpMnDdxHHazheeXr+D1NVV0BwJJsBhHqKVwREmY/m5xWNN4f8Mmtre3U1lUyKmjR7Gyrp7j77sf3TBIsduYWTEIVZYpyUzHpKpMGFDCx9U1vLh8Jb858zQGZmWRYrPyfy+8zE3HH8vaxkZeXrWGJ665nGH5eRxVUc6ZD/yTbLebYCTCb848FUMIrp45lRSbHS3+gGVZRpHlpKdzzzlncOKfHsBjt3Hq6ErWNDTw65df5z9XXkpU19mwcye6YfDgvPlcO2sGZVmZSbdclWUen7+IX778KnV/uIupg8qYOqiMFXX1vLh8FTmpbmYNHozDYk4GG4+kmM4RY/T2F8ULarayorae4fl5zBxcjklRWNOwg+Puu5//XH4xJ1eOTL6vuaeX3NQULn3ov8zfUsP5E8ezYMtWSjPSueOs0wiEI9z47AuYZAWzSeXSqZM5ceTwRLCXLr8fISDd6fhc11vd0srdb7xNQ2cXJlXlyulTOHfCOJ5YvJQ7X3+LxbfezAcbN1OSkc6Y4mIEn7r/lbfdwRljKrnttJNp7+sj3elM3vuirdtYt6OJwXk5zKwoP+LU1FcOGBE3OiWgvrOTN6vWkeF0csLI4bisVjTDQJYkrvnvExjC4OErLiUYifLYwsW8vGoNfaEQH978E15euZrfv/0uq26/BSEEF/7rP8weOpgrZ0xLfk/ypAqBLgQRTUOSZDRDxx+Jose3QtN1ZFmO20+gSHIs4ivLmBQFRZKSBvLuoH9h+UpavF5+OPvoz8RwFFlm3uZqTrv/H2y++9dkulxU/uq3fP+YWVxz1HR0Q2BSZKK6zgcbN7Gjq5tZgysYmJ312Xv4Jqqk/ifn1dVr2NHVzcmjRlCSkZHc5P4qKoFtgUCWJR656lJm3HUvb1Wt4/Qxlby4YhWtXi/ZbjdPX3dVEhwhTSOsafSGwvijUSJCEDUEeiKcHw/lSwnHWeoXGYynIJMBwvimKRKYZRmX2YzdpGI3mbCZzZw7YVzy/hJg758quG/u+xw7fCi5KSn8++P5bGps4p31G7hu1gwkGXb29JCTksLxI4azs6eHd9dvZF1TEyePGolJUb5yafOVSZjEje/o6ubllaspz8nm+BHDkh5PXyhESUY6mmGgyjLvrt/IiX96gOevv5oTRg6nLxTi58+9RLvPx3+vuow0x6cqRdd1ekMhesJh/FGNoGGgE3tosizHfpDov+8Se89O7/43IcBAJI1YIQQKYJNlHCaFVIuFVJsNuZ/LLEkS21rbGHbrr1l8680Myc1h/G/u5u6zz+DWl15l3s03sqOri8v/8ygLfvHTXTzARVu3sXZHI3OGDU3aQ18VaA47YPqL1Y82V7NuRyNnjh1DQZoneSLfqlrHD558ljW/vhWXzRp7ILLMH+e+xx/efo98TyqqLHPM0MH8+oxTUWUZwzDoCQbpDIXxRqJEAEmWUeMAkfo97YN1w4lsd0IOGYaBZhgIw8AMuM0mMmxWUqxWZFkmEImwdHstswZX8PPnX6auo4Nnvns1M+6+l+/PnsVrq6uoLCrkpuPn8NDHCzCrCpdMnZw8RK+tXkNBmoc5w4Z+ZSrqsAImcTJ0w+DJxUsxqypnjx+LKssEo1Esqpo8OZN+ew+DsjN5/Jor0ONAkiSJ3mCQdm8fpZkZKLJMOBqlxeenKxwmJEBWlBhI+tkrh+sG+wPIECLmZek6VgnSLRZyXc6k7bNo6zbyUlMpSk/jHx9+zO9ef4uynGw++NkN3PH6Wzy3bCUTBpRQ39nJS9+/jtR4YPKddetp8/ZxzoRx2Eymwy5t5MMNlk6fn799MI+B2VmcP3F8MtL5s2df5P+ef5lQNMpNz75AcXoaH23ewiur1qDIMoaIZZRTbDYGZmcRjmpsamtnTXsnzeEohmrCajZjVpSYComXGhxO8Sn6fa8EmBUFq9mMoZrYGY6yqq2DzW3t+EIhpgwsoyQjHUmSOGHEMJp6evnB7Fkosky2240vHOZvF1/A6aMruemZF5LfcfyI4YwpKebRBYvY2dMbi34b4n9LwiQ8hG1t7by6uoozxlRSGk/o/eOjj8lNSaE8J5uj7/kjlUUFTCwbwG2nncyD8+bz0CcLWHzrzcmMcl8oxA5vH72ajqyqSYAYR3hKTJYkBBDRdYSm4VYVCt0uXNZYhHfp9lpGFRbwuzff4cbj5/DcspXc8fpbfPCzG0AIOn1+Xl61mrvOPgOIJVtfWbWaaYMGMjQ/L7nHX3sJk7iR1Q07eLNqHVfOmJoEyy9eeJl3129kWH4eQ/NyufH4OdS0tvPr009BliSumD6FV394PSZFIRyNUtPRyYauHnxIWC0WzIqSLJT6OuTDhBCYFQWLxYIPiQ1dPdR0dBKORpk4oBSryURBmoepd/6eWUPKqSwq4OIHH2ZAVmZMqmoa5//z3/QGg2S5XVw6bQrLautYsm07iiwnvcpDuZTbb7/99kMNlkVbt7Gqrp6rZ07HajKxo6uLG595gf9+vIBZQ4fwnckTiGgaMyoG8fTSZWxra+eYIYNRFQW3zUpTr5eaHi9BJCxmczLq+nVeiiyjqio+XafV58fQNNxWC2NLiilI8/DzF15ma2sb3zv6KCqLCrFbzAQjUe5+4x1W1NUzKDubojQPo4uLWFCzlXafjwGZmUl772unkhJg+aS6hi2trVwxfWryRp5btoLm3l4unDSBobf8mt+dfQZXzpiKIQQ7urroC4YYXpCPLxRia3cvQcBiNiN/DVTPF1FVBhCORHBIEiUpLtw2GwJoi8eUAJZtr2X63fey6Jaf0RcKM39LDb889aTk57y4YhVum405w4YcUvV0SACTuOD5W2qoaWnjihlTk3r33rfnctn0qQzNy016C7P/8Gee/e7VnDxqRNJNbOzpZUcggGoyY4obvf/LS5YkooaBFomQb7dS5PEk93JbWzsTf3sP95xzOtccNSP5nu/86z/87MTjGFVYAMDLK1fjslmZPfTQgUY+VGBZtr2Ozc0tSbBsaW3lwn89xCfVNVz670eI6jpCCKYMLOMfl1xIl9+PJEmEo1HWt7bREAxhtVhR4zUw/+vLEAJVkrBarTSGImxobScS1VBkmd5gkJtPPJZrjpqRtFPOeuBfbNrZQorNysKarQCcMXY0Pf4An1RvOWQ2zUGVMAnXeePOZj7aVM31R89EkiS2trbx3cef4i8XnkdvMMjlDz3K4ltvxmo2YVaU5EnwhUJs7upBV1UsqnJY3cUjStrIEmFNR9E0KtJSk56UFo8qf/exp5hfXUPVb39JRNc55c8PcMspJ3JsPKD35OKlDM7NYWxJMYYRS6MccRIm0V7R1N3Du+s3cNXMaUmJc8XDjxHRdIKRCJc99F9KMzM49t4/89TipUkV1OrtY11nN5jNWJRvLlgADENgURQwm1nf2U1bXx8iXhrxwcbNzNtczcJbfoZZVXFbrfz2jNM44Q9/YdHWbQBcOGkCq+t3sK2tHVk+uBL6oEiYRN1GMBrlXx99wqVTJ5PqsBPVdRRZZkNjE+f8/d809fSw5te3Mig7i6buHrJT3KiyTFNvL/W+AFarFekwB9uO5CUBQpIIhkKUOO3kp6TgD8fKPxMVeqvqGjj1L3/jO5PGs6S2jl+dejLHDB1MMBLlkQULOX/ieNIcjoOWRpAPzokwkCSJxxYu4aRRI0hzOpAlCYuqosoyo4oKefemH1Gakc7ji5YQ0bRkPqi+u4c6fxC7zXZYw/hfh5U4iA6bjTp/kPrubhwWM26bFUMI3l63nqPuuY8bjpvNPeedzV1nnY49nrS0mU2cOXYMzy9fiW4YB21fvzRgEkbuq6urKM/Jojwnm6iu88j8Rdz79rt8uKmaTp+Pkox0Pvm/m2ju7SWsaQDUdnXRGAzhsFoxDkPQ6eurogwcViuNwTB1Xd1ATP1/tKmaO846jRuPn0NE15k6aCA1ra1c8u9HMIQgJ8XNhNISXlq5OpnD+0pVUsLI3dC0kxV19Vw6dTKaYRDVdcbefieGISjJSGdTczOZLhc/mD2LS+PZ14buHnYEwzislm/BcsDGsIw/FKLQZqWoXytNopT0R08+y6ur1vDPyy7ipFEj0AwDi6ry6qo15HlSGV9a8qWTlV840ptAWSAS4cUVq2NAkCQMw8BqMpGbmoIiS5w3YRyGEJwzfixDcnPJS02hqddLw7eS5Qs5FhaTiY5QCNUwcFktRHUdk6Jw7aNPsnTbdhbc8jPGlhQjSxKqLCOA8pxs3qpaT0lGBnazKSYpviBo5C8jJmVJ4qWVqzluxFCsJhOqLGNWVXTD4LTRo1jd0Mhji5bwr0u/wyVTJzFhQAmd/gAN/gAOy7eS5QurJ4uFWp+fDp8vmZRdWVfP3y65kJyUWIdll9/PRQ8+TFNXN7IkcdKoEby+pgpJkvgybs4XAowRL2ha3bADu9lMRU4OEGvw+sPb76LEq+zPnzAOTY+BIqrr9IVC1PR6sVqt34hg3KEM8tmtVmp6+/AGgwD8YPYs7n37PaK6zsfVW5jw67vJcrkQQhCOxpyMgjQPi7Zu+1Ku9heWMKFolMVbt3Fy5Uiiuo4uBBMHlPL4wsXMuvtetrS0cu1RMxhfWhxvAIPqrh5MFgvSt2A5GPoJk8XClu5eIprGFdOnMjQvhxG//A3XP/Y0d51zBn+84ByeWLyU++a+B8CswRVs2tlMbzC4z5LUg2r0JoymV1evoSQ9nVFFhbv8/efPv8yy7dvZ2NzCHWecFgvgCcHG9g68Aiyqwv8aXhItK4fdCJYkQpqGE8HweGfB8to6yjIzSYu3zRhCMOE3d/PUtVdSnpPNtrZ2VtU3cM74sV/IAJY/H6hjwZ/m3l66/QFGFRWiGQb/XbCIjj4f76zbwLrGRj68+UaeuvZKCtM9CCFo7PXSrRu4zGZkISXbOb7utkSiuFuRJES8IvBwll1EdR2X1UJEUWnq9QIwvrQkCZam7h4uefBhWnt6uPP1twAoy8pEkmB7e0esqOtzXq/8RU7SBxs3M2fY0GS4esm2Wsb9+i5ufOZ5Hrz8YgCOHjKY44YPi3G1BIKYDYMFbU306lFSVBP61zRIlyjYctlsuK1WNF0nFIlgUVVSbDZkWTnk9lmiizLN6aS+vZM1tXU09vnwh8PoQhDWNO575z1G/+q3aLrO0ttuQTcMHl24OPZsBg9OJiw/75UesEpKSJf+Ik0Iwetr1nLq6FG8urqKW55/idLMDP544bmUxnuLNrZ3EDaZ0To7eWfTWualO7mucBBj3OlEDIOQoccKvL8GIBEQJyCS+WD9Rl5ZsZqG9nakeJBs1pAKTqgchcPpJBSNHvRCJhFvwLObzZgUhddXrOK+N9/movIBnD5nNi67gxFZGWiGwdWPPM5po0dxxtjRyfBHXyiUrK+Zu24DeZ5URhTkfy7VdMBxmAR70htr1jJ76BBsZjOLtm7jwXnzOW1MJcPy87h46mTmbd6Cy2plRGEBO719tEc1rKqKMJuQGxpZ3dvJ89E+OoJ+Cm0Ociw2kOKZ2C8RHzhUQBECLCYVp9WKw2KmvdfL7c+/zH/f/xDh7yMYidDi89PY1c1Hm6pZuXUbgzwpFGRlETEMpINg4SQAa1JVUu026ts7uOPFV/jbex9SYlY5c9hgskvLCAuBYhik2mycPqaSIfGaI4C1Oxq5/r9P4rBaGJKXS3aKm482VTOysOAzDF77WuqBXrAcly5Oi4UstwuAO157i6H5uVjirRMuq5X/Xn15TL9qGjsDQawWC7quYzKZySkvZ/rC+bR73Lzd1cKing5mpWdzfEY+pXYnAgjGPa6vWuoIAWZVxWxSqW3rYOX2WrbsbGbh5mrqO7qoSHUxLS8Hi8PB0xur0QyBIklsaG3jB08+x01zZnHylEmEkCGea/siIJEkCavJhNVkorm7m0c++phnFi6hy+/HY7MxJz+bvLKBqCYziqHT6A+Q4bCjyAq6oVPd0spvXnmDT7bUcNWMqcysKEfTdVxWK7mpKaxv2vm5pMwBqaTEhz21ZBmzBleQm5rCh5s286uXX8ekKHT7fNx80vGcPqYSNc44ua2zi3ZNxxrnVYFY5rVuxXJebqxlWXkhpkiUPkPHpahMSEnnmLRchrtSsSsqYWEQiRuWhxs8AlBkibZeL8/MX8SHa9fR0eslpBugqljNZmRZIqobmBUZpZ8toMgSEd1A0zSumjyOK+fMAauVqKbt94EkCsUlScKsKlhNZgzDYGtLK2+tXsObq6po7OoixWYljMwUp4WrZkxlwNjxKPG+rbCmka7IDMpIp8PnY9Y9f2RiaQn3XXAOLquV3mAQj92OEAJfOMxrq6v4zuSJBw8wSc+op5ePq7dw/sTxAFz58GNcOnUyMyoG8eC8T7jztbc4b9J4fn/uWTG2pa4eLBbLLla4JEmEwiE2zJvH81KIbQXZOKIaESCoayiSxEC7iympmUxIyaDI5kCVZCL9wCNJIB8G+MiyTENrG/V1tdgMHVVRCEaj1Hd1s7i+kVUtbaiqusd4RkKa+ENhThwyiB+ffAIZmVmEotFdrrx/x4Miy1hMaixSrhs09/SwYtt2Pli3geXbaukJBLBbLNhNKj7doEiVub5yKKNnzMLhciOEDvF24FA4zKiMNGxmMx19fWS6XPz2tTf5zycLcdusnD6mkt+ccSoAr6+pYmheHmVZmQdUArFfwHyajV7D0LxcBmZnoxsG3mAQt80W02uyTDASob3PR1F6GpvbO+gVsWb1z2ymLOPt6mT1xx/zcoqJpux0rJEoyDJCQNjQiQgDt2JisMPNhJR0Rrk85FkdWGSZqBBEDD3pmh9KVkpVlkEY6CJ23RICSdcJ+/3MXVPFnz6cj76bhRIrbosVdhuANxBkgCeFW08+npGDBydfr8TTKOY46PpCIRraO6iqb2BpzTbWNuygtbcXSZKwWyzxaxEEDUG6DFeXlzDlqFmk5eYh+qVYJCBiGKRKEhWZ6TEDd/0Grnz4cd684fvkpLi57KH/cubYMVw1cxpN3d0s2bqdsw8wLrNfG0aRZYKRKD3+IAOzs2PsBbK8S/M7gM1spig9jUAkQk9U+4x0SZ4qw8Cdls7IKVPQFy7gDdFJQ0461mis5MEiK9gkBU0IVvZ1sdzbiVsxUWZ3MsrlYYTLQ7HNgUs1IwHRftInZjSDxMEBUdQwkp+TzHtJMpLLzYVzZlPn9fHogiWk2m2xzkwhCBkCw9CxAlkmlUm5GRS6nIS7u1AQuB3OmDoIhahtbWPzzp1U1TWwfkcj9R2d9AVDyHLMbkmx22PdlPH4TtAwyJJlLikrZMKUKXhycncBS0KdmhWF7nAYbzCIy2plVf0OfnLc7GSx+L3nnc1Nz77A1TOnUeDxENV1ugOBPfIEfi7AJBC3rrGR4ow0JMAXCrO8to6NO5vp9Plp9/VR39HJveefzaDsbBq9fUj7YcwWhoEnO4cx02dgWbKYufUtbC7MQhWg6HqMaQFwKLHTpwnBWl8Pq/q6scoyuWYbFQ43w5ypDLK7yLHYcKmxLKwmBFERa4r/shJI2st/65pGVFgYXlKMvHApUSCs6dglQYnFzJC0FIbn5TK4qJD83FycHg9+IbG1vYPNa9axvqGRzTt3sqOzC28wmDSwLSaVVIc9CdBYj1FMUoV1nUEWE+cPKmXcpEmkFxaxr5C5pKo0+/y4bTbGFBfx4LxP+MlxswGo2tGIPxxJqqCK3ByqGnZw1OCK/dYAH5CXVNPaxnHDhyGA1Q0NHH3X77l4xjRavV4MITh3/FgKPB40Xac7EsW0F+myO2hSM7OonHkU7pUrmV/TxLL8dPwOG2bdQDYMjH4Pyy7HGCwNIdgZCVIX8jO3sxmnopJrsTHQ5qLc4abU5iTXaiNVNSNJEkFDJ5po5j9IqkqKEw15gyEikQj5dgujMlOZUlrMyEFlZObkEjaZ2dHbx9s7dlI1fwnVTc00d3fjC4VBArMS88BS4qc6Yc/ocakmxaOwQV1gkwTHprk5aVgF5ZVjcGdkgTD2aXeaFYWecJhQNMqxw4bw2MLFnPSnByjPyeKRTxbyr8svTtorQ/NyeWH5qjiAvqTR2+nzM3fdei6cPDFJr/6z514kqhuMLMjn6KGDGZiVCcR6iRpDYaxxVoED8V0lRSEajdK2pZp1NVtYaJXYlukhajFhMgwUIxYLEbtxuSRuVheCqGEQjW+gVVbIMFkod7gY506n0p1GptlK+CAGCQ3DwGWz8dLS5axZsYyTKgYxqLwcr2pmbXMrK7bXsq6+gcbOLvyhMLIsJe2VRIdEf4NXIkH6EIvaRIVA0w1sEgx12jimOJ+xw4eROWAgVpv9M2por3mmaJR8q4XC1BQMIXhw3nzqOjq4fNoUKnJzYoa02YxZVXll1RrGlhRRmJa2T+N3r4BJiKZPqmtwWiwUpKXitFqxmUxIksQ5f3uQqsZGttz9GzTDQJEkqlrb0VT1c6bARSxDocgEurport5MVetOVloVdnhcBG0WFCQUYSAbIs7MENtlsQcAGUKgxQ1jgGyzjampmRyXmUepzUnA0JM8NF9m6YaBVVHQfH2saWnjzfUbWbx5C229vclCp/4AMfqxOvT3pEQc9Joh0EWMVyZDVahwO5hUmMeIgQPJKinFlpKKHJfMHOC1G4CiaVRmZya/zxsM8eLKVbxVtZ4l27fz6FWXcfSQwaxrbKK5p5djhw/dZxPc3gETt18eW7SEiyZP5KfPvoAhBH+64FzCmoZFVTnrgX8ysrCA2047mS6/n2qvD6vZ/IUTcJIsowN6dzc9dXWsbd3JOj1Mrd1Mp91KxGJCKEpsyggCWYjPgGh31zZqGAQNnRTVxHHpeZydU0yKasIXd+O/UPQXSLHb2dy0k3++/yHzNmwiHIlgt1iSE08MIZI2xu7g0IWIUbwKgUkSOGWZbKuZEpeTisx0hhUWMKi0FDnFg2KzI0sckFTZk5QJRiJUuJ14HA6eXLSEX730KlPjZIsfbtzMitt+QU6Km1BU46WVq/jO5IlfTMIQd/VeWbWGi6ZMYtn2Wub84c/896rLOHPsaATQGwhQ19FJZVEhWzu76NQMzKryhQEjhKCvp5tPQl7yU9MZLmTo7qG9rY06bzd10TA7MehUoNus4jOrhE0mDFWJZY0FKCIGpP7qS5YkNCHw6VFKrA6uL6pgjDudPu3z5XuEiEldm9nMU/MX8cDc9+kLBnHZbHGell2r8/W4tNMMA4RABRyyTLpZJcduo8jtoiTdQ0lWJgXZ2WRkZmJyOOmORHl3YzWaz8vp48Zgcji/kBqVJImIppOuygxMT6Pb78cQgnSnk9Pv/zvTygdx0/FzkhLlhRWrmF4+kGy3e68JDXVf0qW2vYNstxsJmDiglHk338hJf34AQwjOHjeGVLudyqJY1NAb1VBV9Uul9yVZBk1DWbeJP7lVPJmZjLa5KR9QSKFUyvCohikUJuL34/X76Aj4afWFaBY6LQp0mFW8ZpWQqiB2O9USkKqaaY6E+GVNFd8rKufEzIIDBk2CNk2RZW5/7iWeW7wUt81Git2Obhi7lGwkNtutKmRazBQ47BSluCjypJKX5iHT48HtdmN2ONBVE96oRnOvl483b2VtXT2Lt9eRFg3zw8njiOo6ZkniixQRCSFQFRlvNIohDDzxUMgHGzfT4vVy0/FzCEWjRDQNt81GgSeV7W2xZ743KbNHCZNA3Otr1jIsP49Ml5MXV6zmo83VvLt+I/5wmGy3m+uPnsmPjj0GbzDIpt6+L6WOkjcpSbRvrWFJ1WpeynHT7rJjjWrYVROpFisZZisZJgupsopTCCyRKCIQIOzz4w346dCjNJtV2tx2NPmzMeHEvAK/rvHj4sGcmFmAV4vuUz0lNs+kKPzfU8/y5qoqMlzOWInGbvcrAIskUe6wku2wk+qwY7PZUaxWdFUlLCT8mkZfKES3309Xn4+uPh/eQICIpqEJGOqyc13lMEZMmrxfj+hApEwoEmFoqhu31Yo/EmHm7+5jUFZsiMfba9byi9NO4qLJE2nq7mHptu2cOW7MXt1rdW+6D2KFxAMyM7ji4ceYu3Y918yawVs3fJ80h4MPNm1GiXPJdYfCMelwMFxWIcgcVM4kRcG6ehXvhTV2ZKehGwYdwQDNAR96v3C8lCA9dEjITldMJRmfUqTuSXomYjx/b9hCnsXOCJeHgL73XI8AnBYLv37+pRhY3C40Xd9r7CYqBBt8Qdb0BWLGrGHEBnoZCcM3MSlORlVkzIqC2WxGMpkYb7NwwdBBDJ80mZTMrC9ku+xJcncFQ6TYbKxvbGJ7WztZLidD83J44rtXMSw/D4DclBSC0egXM3r7QiFeX7OW8yeOZ2VdPaOLClH3MohqfVsHQUlCjdNyHaRkDt62NrauXsXHQS9VuWkEHXbMcVebOLd2ogyr/yxHcaAGoa5TYnPw+4oxyOz52nXDINXh4OkFi7j9+ZdJczoOuCGsv7vM7v/dz84JGQY2YEaai1NHDKNs9FicHg8cDLDEg5lWYTAiK5NAJEKXz09BmmePXvFLK1YxZdBAclL2bMeoexO/Lb29uG1WZElifGlJzOPQ9SSbZeJ1umEQ1HWUg6COdrsDUrKyGHrUURRu3Ubl9q3Ml3vZnu4mYLfFTqdhIIt+RoN04BVkhhDYFYWaQB8fdbZyStZnVZMhBDazmZrmZv769ru4bPvvdpA+8w9pl5IJEOgi9hB1IxZrqXRYmV1cwMxRo3AOKMNksRwUsHyaeZcJRTSimobdbMaeZk4WYyWDhPHXp7ucNPf0xgCzBztG3WOhFLHhUFmuWN1Lgly5/6g7EQ+A9UUi6PEPOtiFiYamEQoEqMnNYER+LmMbm1nb1MDqjjZqHGY6HTaCFhOSIiMDioipNGkPdsXeal5MksS8rhaOzcj9rEoSApOi8K/3PqQ7ECA1buDuK+6xi/ErEm54LPiIEMgIbLJEjtlERUoKlbnZjBs0kPySASyRNPpaGpiekoHVnXrQdlQCdMAfjZISLzdR4rXI0m5Iz3a7qe/sSgoP9guY+Is6ff5kskoIQafPx/LtdXicDsaXliS9Bl8kesCBpM+vlhSUSIRAzWZ+n2plam4R0wrzGd/bR0dbC1t7utmq+dmhQHvSzVbRFBlkOeZqA4oh9mzPIDDLCnVBP02hAAU2R7xKLi6BLBaq6ur5cP1G3DbbPsEiALss4VRNMRslzg5ukmVsqoLDpOKJc/UWpqVSmJlJelYWOVm5tEoGd7bW09JQz6WGBaMyky/cB7J3QwZ/JBpjKO/nCVc3t2A1mcj3eFAVmUyXkw1NO3eJH+0TMMlajnA4WX2eIDY89c9/Z/KgMp777lXkxSm1ApoWo0g/BIXPEgJHZhYjurtp27iORwJ9vGZ3UunyUDmgkDJpAKODYYTPh8/voycYpMcfoceI0mvodAuDDknQYjfTZ7PsORsvxbyWxlCAUruLsNCTKtekKryxag3BSASLybTXbgcpLl0yTSqTc7MYUlhAfkYaKQ4nNosVs9mEyWzGbLYQURRQVHRFwWUys7izlT80bobuXi7vCDJwwggcKakHxdjtL+pkWSIQJ0FIaJGGzk7O/+dD9AYCvHPjjyjPyU4OBOnv/OwTMAm3UzcMXFZrsjxzSG4uZ4wdzejiQgrS0pKbF9J1ZOnQsbcqkkRmRQXTAgGC22t4d6CZDzt28mH7TpwmE5kWGxlmKylpNiyGFaIagUiY3kiYbl3DK0NYkfcprg0E3dFw8lALYmP8uvp8LKnZGiNn3seBiCc3qA1F2F7biHtnO9mpbvJSPWS4XThtViRJptnrZWx2JseMHoXbbGFVVxu/rV2HRdM5q8XL8NFjSS0oQOzFA/sydowsyYTinyvF4zpZbjeDsrPwhcMUpacBsay5KsuEolGsJtOBudX+cHiXGYsSUJDm4aUfXIcvFI6po3hkM2IYSKpyyFpGEt+VN2oUM4JB+mqbWDqoALMWK2FoCvio93uTmW3iRrmsyCiKggK7RH73tqER8WntixACi9nMxsYmdnb3YD7AgKQpfiJ9oRA9TX7WNzTFCrAAoRtM9bhIdY1D1g16omH+1rgFgDn1bYwvH0rWwEFwkMHSb1uI6J8ODEOSsJhMPHHNFZhVlaiuJ9WU1WTCH44lkXf3lNQ9Gbx9oXCSE1/Ew9tmVSWi6zgsFnRhIANRPVaNZvoCDVGfFzQmWaF4/HjmLAjjr91JVWke1mhM1FpQPmPiCrGruSv2YxRapE9Bn4iQ1ra1J0/a3tSR6Jd+SL437iA4JYkIYBaCk7PTOHb0KMpHVhI2mfjt1ioatDDH1LcxNa+IvOHDkQ4hOYEsSURFzNO1xCshDcPAlDCCE9zHkoTdbCYQiZCe2Mh+qkn+jNsA+MMhrCY1ab8khj2YFQVJIvnviK4dtma02Km3MGDSRE5Q7ZQ3thEyq0hCxEbRJH92zWJrkkR0H0FFEd9Mj8mUnJoWe69ES0/Pfg+CKe6S+qMavmg0Vv0X95a8moZLGFxclMOp06cyYvwk2mW4pXolVRE/Exo7meX0UDx2XHLmwqFcRjwZm9gbJR4JT2iTRLDObjETildA7lMlJU6LPxzBpMT+tK2tnXvemotuGDitluQ0+GtmTmdiWWlM+hwu0BgGdruT8slTOPHjeQRbOmnMSccSiWL0yx1pkoQWT2GnRzVcgTBtTiv6HlIFiPjQLGnX+mOBwB8K7zPpZwBpqkKxy47DYsWn6TT6/HQEgqjAMKeN40sLmTh+AkWlZXzc1co/6jfRpUgMa+tltqFSNnFSrJz1MFGfhDUNp8XChqad3Pz8S9hMZjwOO63ePi6ZMpGzxo3BpChEdjOQ92nDBCIRzPGYy7a2dpbX1jFxQClPLl7GgMwM+kIhlhYWMK1i0GGncBeGgSs1jWGTJxOcP5+XTL10prkxRzV0SUIVgrSIRrYO+Qbo0ShVlpirLYs966NEbmnP3Qh7h4wMtEQ0Orv7yHVoVKR7qCzIoyTVjUmRyUhJoai4FJxO/t5QzRutO5AtZgp7fBzbG2LIzJmxin9D47C080uf9rVnu92cP3E8xenpPLVkGXPXbeD202LM4ta4+bFfCZOAU1jTMKkxwGi6zsmjRvDbM0/DGwpxy8kn0N7Xx+Kt22Oew1fQqSgMndTsXCrHTyC4ZDGvmFX8DhuKHksbOA2BUBTWWxSanSYMCUzGnnu5Ey5xez8vKaGSHFYL++sAV6RY1LbO62N9RzdTM7o56rQTyR9UgV1RWdXbyYObV7At0IfDYsUSCDGnuZtRk6aQkpmN0A8TWJLR69jvDJeTiyZPZGHNNt5au46Ft/yU0cVFMU/JpBKMRg9EJcUQo+n6pyPk4gACMCkyHoedqh2NySr9r2oJXSe9qJhxoRD+1St5sywX3WwiAmw3KehCoAiBScQiwGIfNowE7Aj6MeI2TCJTleV277f/QAAKoEkylSlOzh9chjs91uPzj7pNvN7eCIDbbEGPRplV38r4EZWkFRXH3efDeeA+JRISwMItW7nowYd57vprGFtS/Okh2AeL+B5Vkm582p8iSzLVza3s7Onhk+qtfLSpmnnVWxiYmfnV87wYBtnl5UwJhQhs3sB7g/KRZBmLLpI1wGI/HpIQArMssz3ow6fFqvD0eE1tUUY6FpO6zxiMBGhAigxnlRYycuIkbB4Pv62pYpm3k1TVBJJEGMHM2mamDRhE9uDBh9Qj2tfFJoDQ5vVy2v1/R5Zl7nlrLju7ezh3wlh+ctwchLH3kULq3nz2BGDGFBfR2N1N+c9/xamVI/nNa2/iDYb48Gc34AuHDmnQ7oD2wBDkDR/OzGAQ//ZaFgwqwPQ5kpACMEsyTeEg9UEfg52pBOMjioszM0h3OugJBJMEg3uKjEd1nRlZHkZXjiI1K5u74mBJM8V4/EKqzNhtTczKyCW/shKlX5b9sO9X/Lm6rVaevf5q7GYLoWiUnkAg2TO/Lx48dc96+VMQZLldrLz9Fra3tzMgMzMemArjtFpo6vUeEQO4VUmmcMwYZodCBGqbWVGWj0XTD/iRyJJESNdY2tsRq40hFq/ISkmhIi+XTzZtwWSzfsaTSdS+ZCgy44sLKRowkLntTSzoaSPNZMUwdEJmE+U7WjnW4qRkwgTMigkhviIySPGpILCZzcweOoSHPl5Ap9/HRZMnkR+nchWIWP3OXgz9fhsQ+zCTqiTJDLv9Ad6sWsfy2nr+8u4H3PjM81S3tPTrYfnqaYGEEJhVE6UTJnKcNYWh9S2ETep+I7yfGoICq6ywoLudrmgEUzyIZVIVppYPSvYK7UkSa4ag2GZhQHExmtnMO21NWGUVYRiETSp5bV0cHxIMmjQZm83+1YElDoXEfWi6zvH33c9ra9ZS39nFuF/fyfLaupjrHd17fE3dkwdpUVX84QgA6xqbuP7xpyhKS2Nnby8ZTidpTidjS4qPKBIgIQRWm41BUyZzwrx5BHa2U5eXibVfjGZfaskiyzSGA3zc1cIZ2UX06DrBSJTpQyrI+nAe/nAkRk22e3pUGGQ7bGRkZNISDtEcDmKRJCKqQorXz/EdfoZPm47Lk3bYPaI9S9PY78XbtpNqt/HMd68GYs1sTyxayvjSEkKatldjf48GiM1sTgZuAH44+2gev+YKrp4xjYevuITeQCCGtkOUpf4yMRqHy82QKVM4qU8jp737gCVNQsq80raDzmgYs6IQikYpzMzguBHD8IXCycHlu8PNbjZjtdoI6FE0YWAoCuZwmDmNHYwZM5bUvLyvwCPa46lKmhtt3j4qcnOSf6osKkSL93KFolHUvSRs5T2FqBwWSxIwLquFHV3d2MwmbCYTvlCYNm9fzF/fS8nmVwsanZSMTEZOmsSJ7T5Se31EVXW/VK8JKdMUDvJMcx0OWUmK5wumTibb5SSi65+pERFA2IilJZyKiqrEiHxm1rYwafAwMssGgn7kEFib4/G1sSXFPL98Je+u38jm5hZ+9txLzIz3KwUjkT1mqj8rYeKb4bRYkrEXl83Kzp4est1ufnTsMWS4nEwcUJoEjHzEQUZC6Dqe/HzGjB3HcY1dWIMhdEXZL2h0IXApJt5ob2RBdxspJjP+SISS7GwunzkNfyj0me4CCYn2YAhfIECOxUa+xcaY7Ts5qqCEvGHDvxr3eR+RaYsSS7KWZKRz22kn88Mnn+XYe//CzIpBnDthXPKQJKai7LOmN/FHp9WSLKIpSkvjd+ecmfx3utNBbmpK0tZR+pVAHFFLN8gcUMakUIjA+ireGZiHoSjIhtilT3tPskaVZP7aUE2+1U6+1UFPKMT50yazbOs25m3ZSqrNlpyOpsoy9X1+2js7yCwu4buefELFgoKhw2Ou+BGisg0Ri0qr8Tnf3YEA500Yx3lxkCTsQEmSCEQiySlwu0fy9yggHPGCbiNe1jAgMwM1nrVOtdt5bvlKvMEQsiwnSxuORBZMyTDIGTKEaWXlTN/eHMtky/s3gE2yTK8W5c7t6+iOhrHJCpok84vTT6EkzYM/EomVAwAmWaIlHGF9/Q60UJDSzGzKK8dgPgAGi8PtFJjiVQYA9779LsU3/R/H/P5PfOdf/+G2V15PpgPCmpYc4CXtz+hNEPGpioI3GAKgpbeXues38tf3P+R7jz/N8to6mnt6YlJGObInvipIFIyq5OjcQiZs30lU3j97Q6KjYEcowK9q1tAVDWMWkJ6ezh3nnIHTbCIc56yTAEOSeW9rLT3tbRjykaikwRAx8gApHsk+pXIkz11/DdcfPZOhebmEo7GOiQRDR0Il7ddLSpwKR5wfDeCNqnX86Mln+HBTNR6HnbLMTFbUNcQ8KkWJsTNJRybTrohX/hePG88cdzoj6loIqwrSfjCuC4FDUakL+fn5llXUBPowG4IRA8v47VmnofJpbYlNVVjb2c37q9egalqyTffIQYyEYQjscYO3paeXf3z4MRMHlHLWuDHccsqJ/O6cM7GYTHT7A0lW1D0Jgj3y9EqSRHufLz5qz8OIgnx+NOcYzp84nqOHDMZqNrFo61ZOGDkczdDpCkf22uR2pCzVZMKVnUVqQxNtfV7a0tyYdH2fDzfmOSl49SjzulpxKibKrE4q8gvIczuYt6k61mIjSxiSRHVrO2Oy0snJyUH7AlSrhzIdoOsaOTYbNrOJtTsaeXnVGiYMKCXFZtuly7Ghq4uwplGWlblHzjt5T+ILINvtor3PF0NV/APDmkY4qjEsP4/mnt5YTsJi2YV29EhdwtCxO5xUTJnCiSEoaO0kbDLtN0ajC5Es37y/YTN3b19HjbebsyZN4o4zTkUWgrBmYFMU2sNR7nvvQzqbm740McFBzgigALZ4FWVtRwdN3T1c9K//MOXO33PCH+9PRnmbe3qTbOF7Ary8JzQC5KSk0BMP0CWWJc7DNiQ3JzmkwqSqWOPpcOmIhowUK77yxIqvTuwKkt7dS8S0/xiNgUAGXKqJhT0d3FS9in/WVXPC+HHcddapmKVYu43bYmZNWxd3v/omwa5OlCMANBIJ8iM5GVv5YONmHrz8Iub/4qf85cLzOHrIYByWWBtOl99PbnxI1wEBJqH3nVYLhhAEIhFkScIfDrN0ey33vDWXM/76T95au54dnd0xN9wUm8J2pNoxu9ybrpOak0vlhIkc39yDwxdAOwCbRsR1eorJRK8WQYtECEY1jhozht+feyYOVcEfieCxWfmovpE7X3qVUE83ivIVgyZuyLrjzGEiPk5xaF4uDouFqYPK+OkJxzI0LxfdMIjoOhku5x49pL3aMAndVd/RiSLLZLpcvLq6iisffoyIrjOzopwBmRl0+v1MHTQQYQg6Q+Ej3o7pHyK3p3pIUU2oNdvZ7rKjq8p+JaSMhN/QmWRP4QfFQ4jKEuFolLKCPEZmZ7FgSw29oQipNivrWzvY2drClAHFmG325Kjmr8J+0TSNIqcTi0lFkiTKc7JxWj5t7IvEPb7Wvj5ae70MycvFMMSBdT72F0VF6Wk0dHYxJC+XE0YM54QRw3FaY1/U3NvLa6uqYsQ5VgvmPt+RGcDbq54xyC6vYGRrK4v7fLRkpGLS9H0G9SQJNN1goNuD2WwmqEVj7cKhCGOGDOHP3zHxs2depNnnJ81h552aOsQLr/DLs0/HmuJB30Nq4dAH7AQWCZyWmJvcEwiwpqGRNQ07aO7tZfHWbVw4aSLXzZrB9rZ28uJB2b09yD2qpIRlXJaVSavXm4z+JsACYDebKUz34A2FUBWFFJOKphtH1DSS/YbKJRmTw/lpMO8AL333BgxFlvCFwwwtG8hfLj6f4hQ3vcEg6Q47c7fWcecLrxLq7UE+zOpJkiQ03SDFZEomTn/yzAvM/sOf2NzcwnsbNnHxlEmcXDkiKQRKMzP2ar/sFTAJZLqsMbqPLr8fiHUTfFy9hSsffow5f/gz5/7937y/YRMC8FgtGIb+9ZEw/dTTFzEkP6PbZRl/OMyAomL+fPH5DEz3JEHz9tbt/O6lV4l6e5AV5bCBRgIMQyfDbksG5H4052jGFBcxuqiQG449hqtnTqfA4yEUjRLVdDLjg0Ul+HyASdxUUXo6G5uaAVi8dTsX/vM/eIMhRhTks+TWm3l55WokIMVmwxYnH/ymLkWWCYTDFOQX8MeLLmBgelocNA7e2LKN+159Hd3vQ1KUw1KiqQuBVSIZa5EliVGFBbz0/ev4/VtzWbujiYimYQjBtrZ2MuP0LvuK3Mv7unmA4QV5NHTF+EJGFRYwvXwgz3/vGrzBYJIQcHV9A4osk2Yxox3AmJf/ddAEw2HycnP540XnUepJxRsMkWa389LGGv7xxttIoSAc4lpoWZKIaBrZdjthTePFFasIx7sZC9I8LLvtF6ysr2dBzdYY7UdLC4Pj9TH7en7y/gymNIcDWZLo6POR4XLicdh5b8MmbjrhWFRF5rgRw2js7gEg02FH3o169JsMmvzcPP5w4blkuxwEIhFS7VaeqFrPU+9/iOkQtxkL4slXp4O+YIjfvz2Xwb+4jdtfeZ3mnl7SnQ7eu+nHsQq7aJRgJEp+mme/I3D2OcIvMVIvrGns6OqmJDMDIeCZpcv5/uxZuKxWKosKcZjNWE1mrCYTgUgEn2bstWLriArlSTJdO3eyLOrHb7Oi7EedypJE2DAY4UxltDuN8D4YxRMnPCc9neE5Wby/fiMR3cBiMrG8oZFiq4lBRcUciqJNSZKI6DrpJpU0uw2LycS1R81gZGEB76zfwO/ffpfatnaGFeST6XJRtaMRq8lESUZ6vPf+C0qYxGYMy8+jqacHhGD20MHcfOJxAFQ17ODaR5+k/Oe/5L0NG2MRYoc9Xrv67Yq53CHGVlTwi1NOIBKNqWuhKPzpowVs3rwpWXB+0CWMppHnjGmHRKN/tttFeXYWDV1dPLlkWdKZqW5pZWRRjG1Mlr/kvCTDEFhNJtIdDmpa2yjPySbPk8o5f/sXH22qpiw7i1d/9D3+9sE8Thg5HJfVises0qPrexyw9U0ETW8oxEkTxlPT0sqDnywk3emgNRTmr+9/xJ0ZGTgys2K8MAfB9pOAiK6TalJxWCxsam7mpZVreHHFKlq9Xo4eXMFL37+WqYMG4rRYaO7pxaKqeOz2AxqwtV+9IcURN7akmKodsbZPXyjM8IJ8lv7q//DY7cwaXM6QvBxeWbUGgHynE6FpX4tUweGJ94AvGuWa42YzeUAJPYEgKRYLS5rbeGH+AuRIGHGwjGBJQo9GKU1NpdPn56jf/ZFbn3qW8yaMo+mP9/D4NVdw3PBhyUjvyrp6KosKDzgMJR8IYg0hkl1xrV4vBWkebjvtZMqyMqnt6OTY++5nQc1WFm3dFg/yWcm0mJNFRt/0JRFj61LNFn56yomkWC1E4v3rz6/bxMZNm1DlL0/KlLA3s6wWLCYVh8XME9dczvkzpvHUkmX88Mln2NC0M8k21RcK0RsMHvC8xwMCTH/kjS8tYfHW7TEf3zD48VPPMb60mOOGD8VltfLD2Ucnvat8lxNZ1zG+FTBJezAYDjOkuJgrZk7DFwphVRQ6IxrPLltBqLcbSVa+VNuOAGRdpzjFHUsJqCpzhg3l6euu4p+XXEhbn4/Zv/8Ti7ZuQ5YkFm3dxsgEU+oBfod6oMg1hKAkI53FW7fR5u0j0+0i3engsmmTqSwqTBrCCdpxqzk2lKEuEMS+H1LBb5I90xcOc+7Uyby3fiObdrbisJhZsKOZNRs3MWnSZLQvOABMjhdvlzrtSbq5xPOQJInJA8uYPLCM7e3tpDmcBCIR2rx9HDtsaJL48oC+5/OGwycNHMCCmhok4JennkRlUSG6ESMo1HQdRZZp6fXy2MIl5KW4cUrSLsM2v+lL13XsNjtXzpqJIQwUwGcYzF2/kVBvD5L0+ZsDJWLlok5ZItflQgA1ra2xKHxibpSuoxsGAzIzSbXbWFizldHFRbuwgB9cwMSlTGlGBhFNZ2ec/80QAjneUaAqCm+vXc/0u//A1f99nPc3bmJ4dibhUOhbA3g3V3vmsCFMHjiAvlAIm8nE8uY2ttfVxYZpfQFDV4tEGJiammRov+nZF5PpAMOI1TUneF96AgHavX0Mz8874AHnnxswCSQLYNbgCj7YuPnTmQNAbyDIVY88zol33MNFkyey8vZbuOHp5+kLhRiUmpKkcv12EWtZVU1cMGUyEjFixY5IlJXbtmOEQ/A5Og8SU9eKnQ7sltho5scXLWF0USGTygbw/PKVqIrME4uWEIi3x8zbvIUpg8oO2DP64oCJAyQ7xU2qPcZEpcgy7X19TL7zHhq7u/n3969lfdNOhufncfm0KVz36JNku5x4FJlwfLjFN94Ajme2J1YMYlRRIYFIBEmWqWpqxtfdjSQdWDBPliTCuk6qIpMXN3Sburu5+bmXOH1MJbe+9CoFnlReXrWGV1ZXYVFVtrd3IISgJCMj2VJ0yACTuEhDCOYMG8KSbdsJRaOk2u2MKMjn5JEjuGrGNFJsNn7x4iv85LjZdPsDfLS5mqFZmUjRCNrXqcjqEC7DMLBZLJw8ppKopmFSFOq8Ptra2w7ooSTG2iiaRnl6WpI+NiclhYunTGL6HffQ4fMxNC+PP77zHn+7+AJkSWL+lhqOGTrkgN3oLw2YxLKaTEwcUMrba9djUhT+dtEF/HPeJ2za2cz93zmPUytHohsGb/3kB8waXIEAhmakEw2Hv7Vn+qmSaUMqyElNwdANeqJRdrZ3gKHt/2FKEtFwmMHpHhQ5Vl56/3sf8vD8hdxz7pm8eeMP6fT5KP3ZLfzsxGPJdruZt7maIbk5uG3Wvc50PCSASQzErIyL0+rmFjJcTn556klc++iTyJLEpLIBKLLM5uYW/jXvE2RJwmmxUJ7qJhAKfeNVkxRPTuampTGhbADhaISIgNaeHvTovifEyJJEIBSizO3CabGgGTEPaFB2Fne9/jY3PfMCMyrK+eCnN/Dgpd/hlMpRtPT20uL1MmFA6ec2dA+KhJHkWIvs6WMq+WDjZoKRCOdNGMew/DwW1sQivu9v3MSJf/or973zHk8tWQZAusNBqdMRM4Jl+RsvaZBg+uAKZElCJ8b4pUeisT/swY5J2D/FDjtZ8er+hAd0wsjhzBo6mOeWLuPEP/6VDp+fs8ePRTMM3tuwieNHDP/CqujLAyb+22GxMHNwOS+tXA3APy65kBkVg3hs0RLO//u/ueecM6n6za94bOESltfWIQTkpbgptFnxh0LfaNDIkkQ4qjGiuJAsl4uIrhOIRNG1yB6ny8myjD8UIt9qoSA1hTUNO+gNBLnwn/+htr2D3772JmkOO9vuvZsMp4PqlhYA5q7bwIiCfDx2+xdWRV8aMIkb1g2DYfl5uG02Pq6OTedo8/bxg8ef5olrr+C8CeOwmU1cMnUSv3vznWQQusiTSr7V8o0GjSRJRDWN7NRUBuXmEI1qsZHGe2DhToAl22yiJM3DXW+8zTl/exDNMCjLzmTUrb9m8dbt3Hve2ZgUhceuuYKZFeWsb2xCCEFlUWFsksmXNAW+9JNKBINOqRxJTWsbW1vbyPek8tAVl/DEoqVJYqJHFywi3elMzpMUQEmaJylppG8oaAwhMJtUhhfmg2HETBexa4Skv2QZmJHOPW/N5e433uHdn/6IdKeD355xKg9fdRnrG5u4+813ksnFVq+XNQ07OHHkiGSA9UtLxYMVVxBCcMHECbyzfgNdfj/njB/L5IFlzPrdfQy75XY6+/z87aIL+OVLr3Ldo0/Gwtm6TpEnlRKHnWAwGJt19I10sQUVebkgy5hlOX544uEHScIfDFJks1KS5uGO197k9ldeBwmeW7YSiHHSnT1+LC98/1q2t7XHamI0jXfWbeCUylHIssTB2ln1oIjW+KFwWMycOXY0zy5dwRXTp/K9Y45ifGkJDZ2dnD1+LA988BGPLFjMvJt/gm4YyaGj+SluLIpCTa8Xk8WCKknfmGSlLMWo+gsz0nFYLdhNKoqqxv4/EA2FGOhyku12MXf9Bn7/1lwW33ozr66u4uePPI5FVfnxscegGQYTBpQyIU4n98KKVRw1uIIUu+1LeUWHBDAJfWwIQV5qKkcNqeDJJUu5bOoUJgwoYcKAEuZt3sJvXn2Tj39+IwOzswBYXluHPxxm6qCBpDnsDFcVqrt6CKsqFlXBML4BoIknZ9PdbnJdTlJsNkxxUko5GmF4ugeX1YpuCCaXDWD1b35JWVZmMqRxwyOPoyoy3501k4imYVZVXlm1huH5eRSnpx1UsBw0lbS7ETwkN4dRhQU8vXQZgliKvbGrm3yPhyF5uQCsbWzitPv/Tigai3LKkoTLamVUVgYuBIFwBOkIVVH7m1/weaVzIupbnplBdpqHsACnEIzKykxWximyhNtmoywrM2YYG4J7zjmT755wLPe/9yH+cBizqvJW1TryUlMYXpAfG15+kONd++wa+DKgyffEuOAW1mxlZGEBw/LzmF+zlY07mwlGopzzt3/x4OUXMaOinL++/xHNPV6G5uXGmv8dDmRDpysQBEXZK8//533IiXktIjHdRJbp3rmT5VE/vgPsGggZBmNdaYxOScOvazF13G/48xd6PELE+GQiYXLcLkYWF1OW7olNTJMktrW1U93cQl5qaqxyL05siCRxwohhnDdhHOlOJ3PXbSDFbmNS2YBkXdJBF4jiEPVtJi548bbt1Hd0cv7E8WiGwS0vvMIn1Vu47fRTGFdazNjb7mREYT4mRaEoLY2/fOe8fpPhwmzr7sUfH9qZmLf8+SSBQEJCjY+pk5GQJZLDtNYsX8pfAh10etyo+r7nE8iSREDXmJySwU9Lh2FT1NjYQBH7HkFsKLweD45JB3jADCAcjWLRopS4nKSlpCSHy9/2yuusrK3jkqlTOHfC2N1wJpKOwjvr1uOyWpk6aGBMssiHRjYfMsD0B82Kunq2NLdw/sTxu7h21z76BIYh+PflFwPwl/c+oLqllT9fcG6ylkMIQXNfH03+IEJRMPcbXnogLr+NWI9OTzRCnx4lpOv0ahHawiF2BH1s7O2ihQNnVZCQCBs6+VY7U1MzKLO5SFXNmGQZiyzjMVtJUU2EDGOXSbV7svmIezOSrpPvsJHndu9yHX+a+z7b2tt54KILuG/ue7y8YjX3X3Q+Y4qLdpEgr6+pIsvlZmJZ6SEFyyEHTH/QbNy5kxW19Zw2ppIUmw1NN7jykccYUZDPTcfPSZ6om555gZ8cP5uclJRd9G8kqlHf20tnJIqsqkkPS+xj+HhvwM9H3W0s9XfTHAkTMDQ0IYiImBRAkjDLCqbPOYZeQiIiDMKGjiJJmCUZBQlVlkhVzYxxp3F6ZiE5FutnsvP9K+AMTSPdbKIoxY2lH/N2VUMjuakp/Oa1N9jS3EpfOExpZgYRTSMYifLGj7+XHLvz+uoqBsSN4INt4H4lgEkEp2RJoqGri482VTN76BDyPams3dHINY8+wa9OOYnjRwyLifF+N/zCilUUeFKZWDYA4hvfFw7T1OejJ6ohqWps0u3uqkqS0MMh1mzZxMqONhRAlSSUuPiW+lkbX3SynCzFPiOh9hKfoQOyw87EgUMY6klPlqfK8VLIiK4jNI1Uk0qBy4kzQaAMNHV3c8frb7GqroGIrvPwFZfw2MIlnDhqBJVFBfzoqec4aeRwvjN5It1+P3PXb2RcaTEDs7IOC1gOG2D6g6Y3GOTNqnUMy8tlVFEhdR2dSdH7nysuIdvtxhsMcufrb3Pf23O5bMY0HoqrrP5GYl84TLPPT3ckipBlTPHYRULq6IaOHgpjNsQuDxQOPoHj7o/JpKhIVit6nBNYF4KopiEZBh6ziTynI+b9xK9XNwxeWLGKP7/7Pr889SQqcnKYetfvmf9/NzEoO5vHFy3hP58s5NZTTmT2sCHUtLaxoraOY4YOIcvtOmxgOahxmAMx7oQQpNhsnD9xPG+vXU9zby/HjxjOX75zHjWtbUhIPPTJAm55/mWunjWDX55+Ch2+GJPn2h2NvFm1jh/MPhqn1YLLasVltRKMRGgPBOgMhQkJkONelUk1YXKZkyrrcGxnwnMxiBV767qOoetYJcizWMhyOnYZ+hCMRvEGgmSnuBFC0BMIEohEue7RJ/n3ZRczKDubqK5jVhRe/dH1pNhszNu8hZ5AgDPHjcESH1J+OEtFDpuE6X+6E7e3qr6B6uYWZg4uJy81lS0trdz60qucN2EcW1paeXHZSi6YMpEbj59Dp8/PPz6cx1tr13PG2EqunDGNNIejn9Ax6AmG6AiG8EaiRIg12yuKHFNF0qflAiIupXaXNtI+XfLdXtPfC4ofBl0IdN1AGDpmSSLFbCLdZiXVak3myhIP+B8ffsyzy1bQEwgwobSEBy+/mEv+/QgfbNzMxrtuJ8VmS6pZWYoxXL1VtY58TypTBw1MStLDzfh12AGzu4pq7+vjo03Vu2xEwiiccsc9XHPUdK6eOR2IFZpP/O3vOGnUcDr6fNx19hkYwiAvNRWQUOLeQVTT8Eej9ITC9EWiBA0DPW5wyrIc+0HapUbp85i9QsSoWA3DwIgPqVAQ2GQFl1klxWLBaTbv0h8k4gE6RZZ5YtFSHvx4Pk9ccwVmVeX4+/7CFTOmctnUyQy79dc8eNlFzB46JGnYr6irZ0tLK9MGDaQoPe0rAcphV0l7jD8IQabLxbkTxjF/Sw3PLl3OlEEDKUzzYFIUJg8s20WK3PDM8xw1uJz7zj+HQCTCPz/6mA82bubNG36wi0dmUlVSVZVUmw3DMIjqOoFoFH8kSkDTCOkaUUMQ7Wf0SpL0qdSQ+o2kTYT84ka3FN80syxhVRTsZgsOswmH2YwaB+PusZJETCbxkB9ZsIhfnXoSRelpANxyyok8PH8RP5x9NL8541SCkSgmRaGjz8cnW2pwWS2cO2Ecarxo7ausVvzKAEM/zwFgevkgWnu9zN9Sw6adNqaXD+T+75xHIBLBEIL1jTt5Y81aVtz2f2iGgd1s5snFy7jllBNp6e3l+seeJqJFsVssXH/0URw1uDw2uzoeH7GYTHjsu7r7iTIAAUT1GEdtVNfRhYEixaKscnzCrirJqIocmxElScl40J5WdyDAsm21TK8YxM3PvcjkgWVcMGkCUV3HpCjke1J5YvFSZg8bQjAS5dGFizlxZKwa7vJpUwD4ePMWWry9TCorozgOLPEVg+UrVUl7U1EAVTsa2dDYxICsTMaXlqDIMp9U17B0ey0/PeFYAOZtrua6x55i812/5oQ//pWidA+3n3YKaxp28OOnn+PF71/HkNwcnlm6nDPGjMZqNu1xswORCL5QCLOi4rRaPhfXcMIe03SDkBblzap1fLBxM95gzJD9zRmn8vAnC3l73XrevenHRDQds6rQ5fdz8p8ewKQqKJLMxLJS7j77jJj6qa1nc3ML5TnZTBhQ8pm9+eoTaUfQMoQQhmEIIYSIapr4pHqLeHLRErF8e23yNbphCN0wxMl/fkD86qXXhCGEGPKL20Q4qiVfc8PTz4nfvfmO6PT5BGddIG558RUhhBA7e3rE7954W0Q1TWi6LoQQ4q/vfygKbrhZnP3Av8Tp9/9dzPnDn8V/PlmQvB4hhPCFQqK5p0c0dHaJ3kBQvL9howhFo0I3DPHRpmpx6b8fEd5AUHi+d4N4fNES0djVLdr7+oRhGKK11ysG/uxW0eb1CiGEWLptu1i2vVbohiFW1tWLTp9PCCFEVcMO8fSSZeKDjZtEIBz5zH4cKeugJx+/rFuaaJZTZJni9HTKsrOo6+hgYc02vMEQmS4XZjU27+CowRU4LBberFpHS08v08oH4guF+MULr3LR5Ilsb++gLRRiw85mThg5jJ09vdz7zntcc9T0pLqat3kLrb1e3rzh+5w4cgR5qSlc9tB/mTW4gr5QiFP+/ADL6+qZt3kL87fUcNTgQVz2n0dp6e3l6CGD+ct7H2BSFE4fW8ny2jrWNjTycfWWZFmkw2Jh2fY6nly8lI+ra3h33QaGF+QzMDuL3NQUalrbeH/jJiDWUTo4NxeToiSlypHGe6xyBK7EJiUGPc0cXEEoGmVNww5eW1NFmsPBxLLY6BaABy+7iGv/+yTL6+pp6fUyvCCPE0YO54qHH+PKGdNwWCxc//jTHDNkMJPKBsTGwfQr4JIkCUWWcdmsnDRqBCeNGsGbVes4fcwo+sJhbjn5BFRFoSg9DVmSePa7VzPjd/dy1YxpNHR2c+WMqQhipEvvrNvA89+7lvrOTv409z2OHT6MHx97DC+tWMVl06dQnpONPxzmvQ0bae31UpCWxmmjK5Ok2QmgHKltOEckYPobxYlNtJpMTCobwKSyAVS3tPDRpmp0w6AoPY2heXm89ZMf0NQdIwgoSPOgGwbb2tq5fNpkppcP4vnlK7npqWd57gffTeaDEsGzhN2S+L5QNIqixGYsBCNR/jj3fWRZ5u6zT8dltVKWlcntp53M6X/9B5kuJ5PKSpGA2UMH89f3P+TShx5BlmVGFuST7XaT4XIyrrSYjTt38vSS5UhSbE700UMGJxOIRzpQvhaA2RNwZEmiIieHipwcvMFgXKRvRJYkBmRmJsGiyDJPX3cV2XHmrNtPP4Vl22qpyMmOlwXEPrvV62Vndw+17R3YzGbe27CRDzZu5q6zTscQgrAW5ZZTTsRiUtnR1UWW243HbufqmdN5eulyPHY7aQ4HhhCMKy3hnRt/RGlGOi5rrLtwVV09723YSFjTKEpL45hhg8mKEyh/nYByxHlJn9NQT/YSJ1ZvMEh9RyetXi+armO3WCjweHDbrKTYbJhVdY89OX+c+z4vr1xNbmoKJkWhra+Pq2dM49wJ46jr6OSiBx8mLzUFi6oSjES45qgZHDt8aPL9mq7HZ1UbdPn9dPsDbG/voLmnB1mWKUpPY3BOTnISL/0SpV/H7s+vJWB2d8f7B8USMZZOn59WrxdvMBgf2i7htFqwm804zGbsFgu2eMDt87RfBKNRegNBvMHYT08gSKcvNu7QpCikOuwUp6dTlJ6WHFrVH+TS17wz4msPmN3Bs7eTG45qeENBfKEw/nCYYCRCWNOTzEwJcqSorqPFBzkkQKAqctLmkSUJU7yQy2Exk2q3k+6MMaTv/r2J65H+h9pn/qcAs3tQTXyOB6bpBpoRA4uuG+jCQAgwqzFwJArV9wdYcYS6w98C5guCiN0KpnZXZwcKwv7v/yY14H2jAPNFAPYtk81uHuu3W7CP0/TtFnwLmG/Xt4D5dh3G9f9Vp9pONSGouQAAAABJRU5ErkJggg==" width="44" height="44" alt="Yatharth Group of Institutions logo" style="border-radius:50%; flex-shrink:0;">
+      <span>
+        <span class="brand-name" data-t="brandName">YATHARTH GROUP OF INSTITUTIONS</span><br>
+        <span class="brand-tag" data-t="brandTag">Better education develops the nation</span>
+      </span>
+    </a>
+    <button class="navbtn" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="mainnav" id="mainNav">
+      <a href="#courses" data-t="navCourses">Courses</a>
+      <a href="#about" data-t="navAbout">About</a>
+      <a href="#admission" data-t="navAdmission">Admission</a>
+      <a href="#contact" data-t="navContact">Contact</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btnEN" class="active">EN</button>
+      <button id="btnHI">हिं</button>
+    </div>
+  </div>
+</header>
+<div class="hazard-bar"></div>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badges">
+        <span class="badge" data-t="badge1">ISO 9001:2015 Certified</span>
+        <span class="badge" data-t="badge2">Recognized by Govt. of Bihar</span>
+        <span class="badge" data-t="badge3">Approved by Skill Development Council</span>
+      </div>
+      <h1 data-t="heroTitle">Where skill becomes a <span data-t="heroTitleSpan">career.</span></h1>
+      <p class="lead" data-t="heroLead">Diploma, degree and certificate programs in fire &amp; safety, paramedical, industrial safety, technical trades and language — built for students across the Siwan and Bihar region.</p>
+      <div class="cta-row">
+        <a href="#courses" class="btn btn-amber" data-t="ctaExplore">Explore courses</a>
+        <a href="#contact" class="btn btn-outline" data-t="ctaApply">Apply now</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat-row">
+        <div class="stat"><b id="statCourses">17+</b><span data-t="statCoursesLabel">Programs offered</span></div>
+        <div class="stat"><b id="statCats">6</b><span data-t="statCatLabel">Course categories</span></div>
+        <div class="stat"><b>3mo–3yr</b><span data-t="statDurationLabel">Program durations</span></div>
+        <div class="stat"><b data-t="statLoc">Siwan</b><span data-t="statLocLabel">Bihar campus</span></div>
+      </div>
+      <div class="hero-card-foot">
+        <span data-t="heroCardFoot">Certificate, diploma, advanced diploma and full degree (B.Sc/B.A) pathways are available depending on the field.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow" data-t="aboutEyebrow">About the institution</div>
+    <h2 class="sec-title" data-t="aboutTitle">A vocational and paramedical campus built for Bihar's students</h2>
+    <p class="sec-sub" data-t="aboutSub">Yatharth Group of Institutions runs practical, industry-aligned programs — from fire &amp; safety engineering to medical lab technology — designed to move students directly toward employable skills.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3 data-t="aboutMissionTitle">What we offer</h3>
+        <p data-t="aboutMissionText">Programs range from short 3-month certificates to full 3-year B.Sc/B.A degrees, each combining classroom instruction with hands-on practical training, drills and, for medical and paramedical courses, hospital or clinic internships.</p>
+      </div>
+      <div class="about-card">
+        <h3 data-t="aboutRecogTitle">Recognitions</h3>
+        <ul class="cert-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#146B63" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            <span data-t="cert1">ISO 9001:2015 certified institution</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#146B63" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            <span data-t="cert2">Recognized by Government of Bihar</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#146B63" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            <span data-t="cert3">Approved by the Skill Development Council</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="leadership-strip">
+      <div class="lead-card chairman">
+        <div class="lead-avatar">GS</div>
+        <div><div class="lead-name">Mr. Gaurav Shahi</div><div class="lead-role" data-t="leadChairman">Chairman</div></div>
+      </div>
+      <div class="lead-card">
+        <div class="lead-avatar">PP</div>
+        <div><div class="lead-name">Ms. Pooja Pandey</div><div class="lead-role" data-t="leadCoord1">Administrative Coordinator — Marketing, IT &amp; Accounts</div></div>
+      </div>
+      <div class="lead-card">
+        <div class="lead-avatar">SP</div>
+        <div><div class="lead-name">Ms. Saniya Perveen</div><div class="lead-role" data-t="leadCoord2">Administrative Coordinator — Academics &amp; Admissions</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="training" style="background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow" data-t="trainingEyebrow">Training &amp; campus life</div>
+    <h2 class="sec-title" data-t="trainingTitle">Learning that goes beyond the textbook</h2>
+    <p class="sec-sub" data-t="trainingSub">Every program blends classroom theory with hands-on lab work and, for eligible courses, on-site industrial or hospital training.</p>
+    <div class="training-grid">
+
+      <div class="training-card">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="240" fill="#EDEAE0"/>
+  <rect x="0" y="170" width="400" height="70" fill="#E3DFD2"/>
+  <!-- whiteboard -->
+  <rect x="60" y="28" width="220" height="110" rx="6" fill="#0F2A3F"/>
+  <rect x="72" y="42" width="130" height="8" rx="4" fill="#E8A33D"/>
+  <rect x="72" y="58" width="170" height="6" rx="3" fill="#3E5A6E"/>
+  <rect x="72" y="72" width="150" height="6" rx="3" fill="#3E5A6E"/>
+  <rect x="72" y="86" width="120" height="6" rx="3" fill="#3E5A6E"/>
+  <circle cx="230" cy="105" r="16" fill="none" stroke="#146B63" stroke-width="4"/>
+  <path d="M242 117 L256 131" stroke="#146B63" stroke-width="4" stroke-linecap="round"/>
+  <!-- teacher -->
+  <circle cx="310" cy="98" r="16" fill="#F2C48B"/>
+  <path d="M292 168 C292 138 300 122 310 122 C320 122 328 138 328 168 Z" fill="#146B63"/>
+  <rect x="300" y="150" width="18" height="30" fill="#0C4C46"/>
+  <!-- desks + students -->
+  <g>
+    <rect x="40" y="178" width="70" height="10" rx="3" fill="#8C7A5B"/>
+    <circle cx="55" cy="160" r="12" fill="#DDB48C"/>
+    <path d="M43 178 C43 165 48 156 55 156 C62 156 67 165 67 178 Z" fill="#1E8A7E"/>
+    <rect x="130" y="178" width="70" height="10" rx="3" fill="#8C7A5B"/>
+    <circle cx="145" cy="160" r="12" fill="#C98A5C"/>
+    <path d="M133 178 C133 165 138 156 145 156 C152 156 157 165 157 178 Z" fill="#E8A33D"/>
+    <rect x="220" y="178" width="70" height="10" rx="3" fill="#8C7A5B"/>
+    <circle cx="235" cy="160" r="12" fill="#F2C48B"/>
+    <path d="M223 178 C223 165 228 156 235 156 C242 156 247 165 247 178 Z" fill="#146B63"/>
+    <rect x="310" y="178" width="60" height="10" rx="3" fill="#8C7A5B"/>
+    <circle cx="323" cy="160" r="12" fill="#DDB48C"/>
+    <path d="M311 178 C311 165 316 156 323 156 C330 156 335 165 335 178 Z" fill="#0C4C46"/>
+  </g>
+</svg>
+        <div class="training-caption">
+          <h4 data-t="trainTheoryTitle">Theory Classrooms</h4>
+          <p data-t="trainTheoryText">Structured lectures covering fundamentals, safety codes and subject theory for every course.</p>
+        </div>
+      </div>
+
+      <div class="training-card">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="240" fill="#E6EEEC"/>
+  <rect x="0" y="150" width="400" height="90" fill="#146B63"/>
+  <rect x="0" y="150" width="400" height="10" fill="#0C4C46"/>
+  <!-- shelf -->
+  <rect x="20" y="40" width="360" height="8" fill="#0F2A3F"/>
+  <rect x="40" y="16" width="20" height="24" rx="2" fill="#E8A33D"/>
+  <rect x="70" y="10" width="16" height="30" rx="2" fill="#1E8A7E"/>
+  <rect x="96" y="18" width="18" height="22" rx="2" fill="#C6551F"/>
+  <rect x="300" y="14" width="18" height="26" rx="2" fill="#1E8A7E"/>
+  <rect x="326" y="20" width="16" height="20" rx="2" fill="#E8A33D"/>
+  <!-- flask -->
+  <path d="M186 90 L186 110 L166 150 C164 154 166 158 171 158 L219 158 C224 158 226 154 224 150 L204 110 L204 90 Z" fill="#FFFFFF" stroke="#0F2A3F" stroke-width="3"/>
+  <path d="M170 140 L220 140 L224 150 C226 154 224 158 219 158 L171 158 C166 158 164 154 166 150 Z" fill="#1E8A7E"/>
+  <rect x="182" y="82" width="26" height="10" fill="#0F2A3F"/>
+  <circle cx="188" cy="130" r="4" fill="#fff" opacity="0.7"/>
+  <circle cx="205" cy="122" r="3" fill="#fff" opacity="0.6"/>
+  <!-- microscope -->
+  <g>
+    <rect x="270" y="150" width="46" height="8" rx="2" fill="#0F2A3F"/>
+    <rect x="288" y="110" width="10" height="42" fill="#3E5A6E"/>
+    <circle cx="293" cy="104" r="10" fill="#0F2A3F"/>
+    <rect x="278" y="124" width="30" height="8" rx="3" fill="#E8A33D"/>
+  </g>
+  <!-- person with goggles + coat -->
+  <circle cx="90" cy="118" r="18" fill="#DDB48C"/>
+  <rect x="78" y="112" width="24" height="7" rx="3" fill="#E8A33D" opacity="0.9"/>
+  <path d="M64 240 L64 176 C64 156 76 144 90 144 C104 144 116 156 116 176 L116 240 Z" fill="#FFFFFF" stroke="#0F2A3F" stroke-width="2"/>
+  <rect x="86" y="150" width="8" height="70" fill="#146B63"/>
+</svg>
+        <div class="training-caption">
+          <h4 data-t="trainLabTitle">Practical &amp; Lab Training</h4>
+          <p data-t="trainLabText">Hands-on sessions with lab equipment, instruments and simulation drills under instructor supervision.</p>
+        </div>
+      </div>
+
+      <div class="training-card">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="240" fill="#EAE3D6"/>
+  <rect x="0" y="180" width="400" height="60" fill="#0F2A3F"/>
+  <!-- factory silhouette -->
+  <rect x="20" y="90" width="70" height="90" fill="#3E5A6E"/>
+  <rect x="35" y="60" width="16" height="30" fill="#3E5A6E"/>
+  <rect x="60" y="50" width="16" height="40" fill="#3E5A6E"/>
+  <rect x="100" y="110" width="50" height="70" fill="#2C4457"/>
+  <circle cx="330" cy="120" r="34" fill="#3E5A6E"/>
+  <rect x="322" y="150" width="16" height="30" fill="#3E5A6E"/>
+  <!-- smoke -->
+  <circle cx="42" cy="48" r="7" fill="#C7C2B4" opacity="0.7"/>
+  <circle cx="50" cy="36" r="9" fill="#C7C2B4" opacity="0.6"/>
+  <circle cx="60" cy="24" r="10" fill="#C7C2B4" opacity="0.5"/>
+  <!-- safety cone -->
+  <path d="M244 180 L256 140 L268 180 Z" fill="#E8A33D"/>
+  <rect x="242" y="180" width="28" height="6" fill="#C6811E"/>
+  <rect x="249" y="155" width="14" height="5" fill="#0F2A3F"/>
+  <!-- fire extinguisher -->
+  <rect x="205" y="150" width="16" height="30" rx="4" fill="#C6551F"/>
+  <rect x="209" y="140" width="8" height="12" fill="#0F2A3F"/>
+  <rect x="200" y="136" width="18" height="6" rx="3" fill="#0F2A3F"/>
+  <!-- person: hard hat + hi-vis vest -->
+  <circle cx="150" cy="130" r="18" fill="#C98A5C"/>
+  <path d="M132 130 a18 14 0 0 1 36 0 Z" fill="#E8A33D"/>
+  <rect x="140" y="122" width="20" height="6" fill="#0F2A3F"/>
+  <path d="M124 240 L124 176 C124 156 136 146 150 146 C164 146 176 156 176 176 L176 240 Z" fill="#146B63"/>
+  <path d="M138 150 L146 240" stroke="#E8A33D" stroke-width="7"/>
+  <path d="M162 150 L154 240" stroke="#E8A33D" stroke-width="7"/>
+</svg>
+        <div class="training-caption">
+          <h4 data-t="trainIndTitle">Industrial &amp; Field Training</h4>
+          <p data-t="trainIndText">On-site exposure at industrial sites, hospitals and clinics, plus internships for diploma and degree programs.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="courses" style="background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow" data-t="coursesEyebrow">Programs</div>
+    <h2 class="sec-title" data-t="coursesTitle">Find your course</h2>
+    <p class="sec-sub" data-t="coursesSub">Filter by field or search by name. Tap any course for full syllabus, fees and eligibility.</p>
+
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6570" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" data-tph="searchPlaceholder" placeholder="Search courses...">
+      </div>
+    </div>
+
+    <div class="course-grid" id="courseGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;" data-t="emptyState">No courses match your search. Try a different keyword or category.</div>
+
+    <div class="more-note" data-t="moreNote">More programs are being added to this prospectus soon — this page currently reflects the first batch of course brochures.</div>
+  </div>
+</section>
+
+<section id="admission">
+  <div class="wrap">
+    <div class="eyebrow" data-t="admEyebrow">Admission</div>
+    <h2 class="sec-title" data-t="admTitle">How to enroll</h2>
+    <p class="sec-sub" data-t="admSub">A simple five-step process from enquiry to your first class.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h4 data-t="step1h">Enquire</h4><p data-t="step1p">Visit the campus or admission office, or call/email us with your course of interest.</p></div>
+      <div class="step"><div class="step-num">2</div><h4 data-t="step2h">Choose a course</h4><p data-t="step2p">Pick the program that matches your eligibility and career goal.</p></div>
+      <div class="step"><div class="step-num">3</div><h4 data-t="step3h">Submit documents</h4><p data-t="step3p">Provide your mark sheets, ID proof and photographs for registration.</p></div>
+      <div class="step"><div class="step-num">4</div><h4 data-t="step4h">Pay fee &amp; enroll</h4><p data-t="step4p">Complete the registration and fee formalities to confirm your seat.</p></div>
+      <div class="step"><div class="step-num">5</div><h4 data-t="step5h">Start classes</h4><p data-t="step5p">Begin classroom sessions and practical training as per your batch schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-wrap">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--amber);" data-t="contactEyebrow">Get in touch</div>
+      <h2 class="sec-title" data-t="contactTitle">Visit or contact the admission office</h2>
+      <div style="margin-top:24px;">
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><b data-t="admOfficeLabel">Admission office</b><span>3rd Floor, B.G Company Building, Near Hospital More, Naya Bazar, Siwan</span></div>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M8 4v4"/></svg>
+          <div><b data-t="campusLabel">College campus</b><span>Atarsua, Siwan–Tarwara Highway, Near Delivery Courier Office, Siwan (Bihar)</span></div>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8.1 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg>
+          <div><b data-t="phoneLabel">Phone</b><span>91539 65650 · 91539 65652</span></div>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+          <div><b data-t="emailLabel">Email</b><a href="mailto:admission@yatharthinstitution.com">admission@yatharthinstitution.com</a></div>
+        </div>
+        <div class="contact-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+          <div><b data-t="webLabel">Website</b><a href="http://www.yatharthinstitution.com" target="_blank" rel="noopener">www.yatharthinstitution.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3 data-t="ctaCardTitle">Ready to apply?</h3>
+      <p style="font-size:0.88rem; color:#C7D3D8; margin-bottom:16px;" data-t="ctaCardText">Call the admission office or email us your chosen course name — the team will guide you through eligibility and documents.</p>
+      <a class="btn btn-amber" href="tel:9153965650" data-t="callBtn">Call 91539 65650</a>
+      <a class="btn btn-outline" href="mailto:admission@yatharthinstitution.com" data-t="emailBtn">Email admission office</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" data-t="footerText">© Yatharth Group of Institutions. Recognized by Govt. of Bihar · ISO 9001:2015 Certified.</div>
+  <div class="wrap credit-line" data-t="creditLine">Designed &amp; Developed by Manish Singh — Data Analyst | AI Content Creator | Business Strategist</div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head" id="modalHead">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <h3 id="modalTitle"></h3>
+    </div>
+    <div class="modal-stats" id="modalStats"></div>
+    <div class="modal-body">
+      <h4 data-t="syllabusLabel">Syllabus overview</h4>
+      <div id="modalModules"></div>
+      <div class="modal-cta">
+        <a class="btn btn-amber" href="tel:9153965650" data-t="callBtn2">Call to enquire</a>
+        <a class="btn btn-outline" style="color:var(--navy); border-color:var(--line);" href="mailto:admission@yatharthinstitution.com" data-t="emailBtn2">Email us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------- Translation strings ---------------- */
+const STRINGS = {
+  en: {
+    brandName:"YATHARTH GROUP OF INSTITUTIONS", brandTag:"Better education develops the nation",
+    navCourses:"Courses", navAbout:"About", navAdmission:"Admission", navContact:"Contact",
+    badge1:"ISO 9001:2015 Certified", badge2:"Recognized by Govt. of Bihar", badge3:"Approved by Skill Development Council",
+    heroTitle:"Where skill becomes a ", heroTitleSpan:"career.",
+    heroLead:"Diploma, degree and certificate programs in fire & safety, paramedical, industrial safety, technical trades and language — built for students across the Siwan and Bihar region.",
+    ctaExplore:"Explore courses", ctaApply:"Apply now",
+    statCoursesLabel:"Programs offered", statCatLabel:"Course categories", statDurationLabel:"Program durations",
+    statLoc:"Siwan", statLocLabel:"Bihar campus",
+    heroCardFoot:"Certificate, diploma, advanced diploma and full degree (B.Sc/B.A) pathways are available depending on the field.",
+    aboutEyebrow:"About the institution",
+    aboutTitle:"A vocational and paramedical campus built for Bihar's students",
+    aboutSub:"Yatharth Group of Institutions runs practical, industry-aligned programs — from fire & safety engineering to medical lab and diagnostic technology to IT & digital skills — designed to move students directly toward employable skills.",
+    aboutMissionTitle:"What we offer",
+    aboutMissionText:"Programs range from short 3-month certificates to full 3-year B.Sc/B.A degrees, each combining classroom instruction with hands-on practical training, drills and, for medical and paramedical courses, hospital or clinic internships.",
+    aboutRecogTitle:"Recognitions",
+    cert1:"ISO 9001:2015 certified institution", cert2:"Recognized by Government of Bihar", cert3:"Approved by the Skill Development Council",
+    coursesEyebrow:"Programs", coursesTitle:"Find your course",
+    coursesSub:"Filter by field or search by name. Tap any course for full syllabus, fees and eligibility.",
+    searchPlaceholder:"Search courses...",
+    emptyState:"No courses match your search. Try a different keyword or category.",
+    moreNote:"More programs are being added to this prospectus soon — this page currently reflects the first batch of course brochures.",
+    admEyebrow:"Admission", admTitle:"How to enroll", admSub:"A simple five-step process from enquiry to your first class.",
+    step1h:"Enquire", step1p:"Visit the campus or admission office, or call/email us with your course of interest.",
+    step2h:"Choose a course", step2p:"Pick the program that matches your eligibility and career goal.",
+    step3h:"Submit documents", step3p:"Provide your mark sheets, ID proof and photographs for registration.",
+    step4h:"Pay fee & enroll", step4p:"Complete the registration and fee formalities to confirm your seat.",
+    step5h:"Start classes", step5p:"Begin classroom sessions and practical training as per your batch schedule.",
+    contactEyebrow:"Get in touch", contactTitle:"Visit or contact the admission office",
+    admOfficeLabel:"Admission office", campusLabel:"College campus", phoneLabel:"Phone", emailLabel:"Email", webLabel:"Website",
+    ctaCardTitle:"Ready to apply?",
+    ctaCardText:"Call the admission office or email us your chosen course name — the team will guide you through eligibility and documents.",
+    callBtn:"Call 91539 65650", emailBtn:"Email admission office",
+    callBtn2:"Call to enquire", emailBtn2:"Email us",
+    syllabusLabel:"Syllabus overview",
+    footerText:"© Yatharth Group of Institutions. Recognized by Govt. of Bihar · ISO 9001:2015 Certified.",
+    durationL:"Duration", feeL:"Fee", eligL:"Eligibility", viewSyllabus:"View syllabus",
+    catAll:"All",
+    leadChairman:"Chairman", leadCoord1:"Administrative Coordinator — Marketing, IT & Accounts", leadCoord2:"Administrative Coordinator — Academics & Admissions",
+    trainingEyebrow:"Training & campus life", trainingTitle:"Learning that goes beyond the textbook",
+    trainingSub:"Every program blends classroom theory with hands-on lab work and, for eligible courses, on-site industrial or hospital training.",
+    trainTheoryTitle:"Theory Classrooms", trainTheoryText:"Structured lectures covering fundamentals, safety codes and subject theory for every course.",
+    trainLabTitle:"Practical & Lab Training", trainLabText:"Hands-on sessions with lab equipment, instruments and simulation drills under instructor supervision.",
+    trainIndTitle:"Industrial & Field Training", trainIndText:"On-site exposure at industrial sites, hospitals and clinics, plus internships for diploma and degree programs.",
+    creditLine:"Designed & Developed by Manish Singh — Data Analyst | AI Content Creator | Business Strategist"
+  },
+  hi: {
+    brandName:"यथार्थ ग्रुप ऑफ इंस्टीट्यूशन", brandTag:"बेहतर शिक्षा राष्ट्र का विकास करती है",
+    navCourses:"कोर्सेज़", navAbout:"परिचय", navAdmission:"प्रवेश", navContact:"संपर्क",
+    badge1:"ISO 9001:2015 प्रमाणित", badge2:"बिहार सरकार द्वारा मान्यता प्राप्त", badge3:"स्किल डेवलपमेंट काउंसिल से अनुमोदित",
+    heroTitle:"जहाँ कौशल बनता है ", heroTitleSpan:"करियर।",
+    heroLead:"फायर एंड सेफ्टी, पैरामेडिकल, इंडस्ट्रियल सेफ्टी, तकनीकी ट्रेड और भाषा में डिप्लोमा, डिग्री और सर्टिफिकेट कोर्सेज़ — सिवान और बिहार क्षेत्र के छात्रों के लिए।",
+    ctaExplore:"पाठ्यक्रम देखें", ctaApply:"अभी आवेदन करें",
+    statCoursesLabel:"उपलब्ध कोर्सेज़", statCatLabel:"कोर्स श्रेणियाँ", statDurationLabel:"अवधि सीमा",
+    statLoc:"सिवान", statLocLabel:"बिहार कैंपस",
+    heroCardFoot:"क्षेत्र के अनुसार सर्टिफिकेट, डिप्लोमा, एडवांस्ड डिप्लोमा और पूर्ण डिग्री (बी.एससी/बी.ए.) विकल्प उपलब्ध हैं।",
+    aboutEyebrow:"संस्थान के बारे में",
+    aboutTitle:"बिहार के छात्रों के लिए एक वोकेशनल एवं पैरामेडिकल कैंपस",
+    aboutSub:"यथार्थ ग्रुप ऑफ इंस्टीट्यूशन फायर एंड सेफ्टी इंजीनियरिंग से लेकर मेडिकल लैब व डायग्नोस्टिक टेक्नोलॉजी और आईटी व डिजिटल स्किल्स तक व्यावहारिक, उद्योग-उन्मुख कोर्सेज़ चलाता है — जो छात्रों को सीधे रोजगार योग्य कौशल की ओर ले जाते हैं।",
+    aboutMissionTitle:"हम क्या प्रदान करते हैं",
+    aboutMissionText:"कोर्सेज़ 3 महीने के छोटे सर्टिफिकेट से लेकर पूरे 3 साल के बी.एससी/बी.ए. डिग्री तक हैं, जिनमें कक्षा शिक्षण के साथ व्यावहारिक प्रशिक्षण, ड्रिल और मेडिकल/पैरामेडिकल कोर्सेज़ के लिए अस्पताल या क्लिनिक इंटर्नशिप शामिल है।",
+    aboutRecogTitle:"मान्यताएँ",
+    cert1:"ISO 9001:2015 प्रमाणित संस्थान", cert2:"बिहार सरकार द्वारा मान्यता प्राप्त", cert3:"स्किल डेवलपमेंट काउंसिल से अनुमोदित",
+    coursesEyebrow:"कोर्सेज़", coursesTitle:"अपना कोर्स खोजें",
+    coursesSub:"क्षेत्र के अनुसार फ़िल्टर करें या नाम से खोजें। पूरा सिलेबस, फीस और पात्रता देखने के लिए किसी भी कोर्स पर टैप करें।",
+    searchPlaceholder:"कोर्स खोजें...",
+    emptyState:"आपकी खोज से कोई कोर्स मेल नहीं खाता। कोई अन्य शब्द या श्रेणी आज़माएँ।",
+    moreNote:"जल्द ही इस प्रॉस्पेक्टस में और कोर्सेज़ जोड़े जाएंगे — यह पेज फिलहाल कोर्स ब्रोशर के पहले बैच को दर्शाता है।",
+    admEyebrow:"प्रवेश", admTitle:"एडमिशन कैसे लें", admSub:"जानकारी से लेकर पहली क्लास तक की सरल पाँच-चरण प्रक्रिया।",
+    step1h:"जानकारी लें", step1p:"कैंपस या एडमिशन ऑफिस जाएँ, या अपने पसंदीदा कोर्स के लिए कॉल/ईमेल करें।",
+    step2h:"कोर्स चुनें", step2p:"अपनी पात्रता और करियर लक्ष्य के अनुसार कोर्स चुनें।",
+    step3h:"दस्तावेज़ जमा करें", step3p:"रजिस्ट्रेशन के लिए मार्कशीट, आईडी प्रूफ और फोटो जमा करें।",
+    step4h:"फीस भरें और एडमिशन लें", step4p:"अपनी सीट पक्की करने के लिए रजिस्ट्रेशन और फीस प्रक्रिया पूरी करें।",
+    step5h:"क्लासेस शुरू करें", step5p:"अपने बैच शेड्यूल के अनुसार कक्षा और व्यावहारिक प्रशिक्षण शुरू करें।",
+    contactEyebrow:"संपर्क करें", contactTitle:"एडमिशन ऑफिस आएं या संपर्क करें",
+    admOfficeLabel:"एडमिशन ऑफिस", campusLabel:"कॉलेज कैंपस", phoneLabel:"फ़ोन", emailLabel:"ईमेल", webLabel:"वेबसाइट",
+    ctaCardTitle:"आवेदन के लिए तैयार हैं?",
+    ctaCardText:"एडमिशन ऑफिस को कॉल करें या अपने चुने हुए कोर्स का नाम ईमेल करें — टीम आपको पात्रता और दस्तावेज़ों के बारे में मार्गदर्शन देगी।",
+    callBtn:"कॉल करें 91539 65650", emailBtn:"एडमिशन ऑफिस को ईमेल करें",
+    callBtn2:"जानकारी हेतु कॉल करें", emailBtn2:"हमें ईमेल करें",
+    syllabusLabel:"सिलेबस अवलोकन",
+    footerText:"© यथार्थ ग्रुप ऑफ इंस्टीट्यूशन। बिहार सरकार द्वारा मान्यता प्राप्त · ISO 9001:2015 प्रमाणित।",
+    durationL:"अवधि", feeL:"फीस", eligL:"पात्रता", viewSyllabus:"सिलेबस देखें",
+    catAll:"सभी",
+    leadChairman:"चेयरमैन", leadCoord1:"प्रशासनिक समन्वयक — मार्केटिंग, आईटी एवं अकाउंट्स", leadCoord2:"प्रशासनिक समन्वयक — शैक्षणिक एवं प्रवेश",
+    trainingEyebrow:"प्रशिक्षण एवं कैंपस जीवन", trainingTitle:"किताबों से आगे की शिक्षा",
+    trainingSub:"हर कोर्स में क्लासरूम थ्योरी के साथ व्यावहारिक लैब प्रशिक्षण और, योग्य कोर्सेज़ के लिए, ऑन-साइट इंडस्ट्रियल या हॉस्पिटल ट्रेनिंग शामिल है।",
+    trainTheoryTitle:"थ्योरी क्लासरूम", trainTheoryText:"हर कोर्स के लिए बुनियादी सिद्धांत, सेफ्टी कोड और विषय की थ्योरी को कवर करने वाले संरचित लेक्चर।",
+    trainLabTitle:"प्रैक्टिकल एवं लैब ट्रेनिंग", trainLabText:"प्रशिक्षक की निगरानी में लैब उपकरणों, इंस्ट्रूमेंट्स और सिमुलेशन ड्रिल के साथ व्यावहारिक सत्र।",
+    trainIndTitle:"इंडस्ट्रियल एवं फील्ड ट्रेनिंग", trainIndText:"इंडस्ट्रियल साइट्स, अस्पतालों और क्लीनिकों में ऑन-साइट अनुभव, साथ ही डिप्लोमा व डिग्री कोर्सेज़ के लिए इंटर्नशिप।",
+    creditLine:"डिज़ाइन एवं डेवलप — मनीष सिंह — डेटा एनालिस्ट | एआई कंटेंट क्रिएटर | बिज़नेस स्ट्रैटेजिस्ट"
+  }
+};
+
+/* ---------------- Category metadata ---------------- */
+const CATS = {
+  fire:    { en:"Fire & Safety Engineering", hi:"फायर एवं सेफ्टी इंजीनियरिंग", color:"#C6551F", bg:"#FBE6D8",
+             icon:'<path d="M12 2c1 3-2 4-2 7a4 4 0 108 0c0-1-.5-2-1-2 1 4-1 5-2 5-2 0-1-2-1-3-2 1-4 3-4 6a6 6 0 1012 0c0-5-4-6-4-9-1-2-3-4-6-4z"/>' },
+  safety:  { en:"Industrial & HSE Safety", hi:"इंडस्ट्रियल एवं HSE सेफ्टी", color:"#0C5F4E", bg:"#DCEEE7",
+             icon:'<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/>' },
+  medical: { en:"Paramedical & Healthcare", hi:"पैरामेडिकल एवं स्वास्थ्य सेवा", color:"#9A2B4C", bg:"#F7E1E8",
+             icon:'<path d="M12 2v20M2 12h20"/>' },
+  trade:   { en:"Technical Trade Skills", hi:"तकनीकी ट्रेड कौशल", color:"#1A5276", bg:"#DEEAF3",
+             icon:'<path d="M14.7 6.3a5 5 0 01-6.4 6.4L4 17l3 3 4.3-4.3a5 5 0 016.4-6.4l-3 3-2-2 3-3z"/>' },
+  language:{ en:"Language & Communication", hi:"भाषा एवं संचार", color:"#6B4C9A", bg:"#EBE3F5",
+             icon:'<path d="M4 4h10v10H8l-4 4V4z"/><path d="M20 8h-4"/>' },
+  digital: { en:"IT & Digital Skills", hi:"आईटी एवं डिजिटल स्किल्स", color:"#7A4B1E", bg:"#F3E4D2",
+             icon:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 20h20"/>' }
+};
+
+/* ---------------- Course data ---------------- */
+const COURSES = [
+{id:"ind-fire-safety-mgmt", cat:"fire",
+ title:{en:"Diploma in Industrial Fire & Safety Management", hi:"इंडस्ट्रियल फायर एवं सेफ्टी मैनेजमेंट डिप्लोमा"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹38,000", hi:"₹38,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Industrial Safety","Industrial hazards, workplace safety"],
+   ["Fire Protection Systems","Fire hydrant system, foam system, gas suppression system"],
+   ["Safety Management","Safety audit, risk management"],
+   ["Accident Prevention","Incident investigation, safety inspection"],
+   ["Practical","Industrial safety drill"]
+ ]},
+{id:"adv-fire-safety-eng", cat:"fire",
+ title:{en:"Advanced Diploma in Fire & Safety Engineering", hi:"एडवांस्ड डिप्लोमा इन फायर एंड सेफ्टी इंजीनियरिंग"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹40,000", hi:"₹40,000"},
+ elig:{en:"10+2 Pass (Science preferred)", hi:"10+2 उत्तीर्ण (विज्ञान वरीयता)"},
+ modules:[
+   ["Fire Science","Fire chemistry, fire behavior, fire triangle, classes of fire"],
+   ["Fire Fighting Equipment","Extinguishers, hydrant system, fire pumps, breathing apparatus"],
+   ["Fire Protection Systems","Alarm systems, smoke detection, sprinkler systems"],
+   ["Building Fire Safety","Fire safety in buildings, escape planning, emergency exits"],
+   ["Fire Prevention & Risk Assessment","Hazard identification, risk assessment, safety planning"],
+   ["Practical Training","Equipment handling, fire drill, emergency response"]
+ ]},
+{id:"dip-fire-safety-eng", cat:"fire",
+ title:{en:"Diploma in Fire & Safety Engineering", hi:"डिप्लोमा इन फायर एंड सेफ्टी इंजीनियरिंग"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹35,000", hi:"₹35,000"},
+ elig:{en:"10+2 Pass / Science preferred", hi:"10+2 उत्तीर्ण / विज्ञान वरीयता"},
+ modules:[
+   ["Fire Science","Fire chemistry, fire behavior, types of fire"],
+   ["Fire Protection System","Alarm systems, smoke detection, hydrant system, sprinklers"],
+   ["Fire Prevention","Fire risk assessment, safety planning"],
+   ["Emergency Response","Fire fighting techniques, rescue operations"],
+   ["Practical","Fire safety equipment training, fire drill practice"]
+ ]},
+{id:"dip-fireman-rescue", cat:"fire",
+ title:{en:"Diploma in Fireman & Rescue Operations", hi:"डिप्लोमा इन फायरमैन एंड रेस्क्यू ऑपरेशन्स"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹36,000", hi:"₹36,000"},
+ elig:{en:"10th/12th Pass + Physically fit", hi:"10वीं/12वीं उत्तीर्ण + शारीरिक रूप से स्वस्थ"},
+ modules:[
+   ["Fire Fighting Techniques","Fire control methods, fire suppression"],
+   ["Rescue Operations","Search and rescue, casualty handling"],
+   ["Fire Equipment","Fire hose, breathing apparatus"],
+   ["Disaster Response","Emergency rescue, fire drill"],
+   ["Practical","Fire fighting practice, rescue training"]
+ ]},
+{id:"bsc-fire-safety", cat:"fire",
+ title:{en:"B.Sc / B.A Fire & Safety", hi:"बी.एससी / बी.ए. फायर एंड सेफ्टी"},
+ duration:{en:"3 Years (6 Semesters)", hi:"3 वर्ष (6 सेमेस्टर)"},
+ fee:{en:"₹30,000 / Year", hi:"₹30,000 / वर्ष"},
+ elig:{en:"12th Pass (Any Stream)", hi:"12वीं उत्तीर्ण (किसी भी स्ट्रीम)"},
+ modules:[
+   ["Year 1","Fire science, fire chemistry, fire triangle & behavior, fire classification, fire fighting equipment, prevention techniques"],
+   ["Year 2","Fire protection systems, alarm & smoke detection, building fire safety, industrial fire safety, disaster management"],
+   ["Year 3","Fire risk assessment, safety audit, safety laws, advanced fire fighting, rescue operations, industrial training / project"]
+ ]},
+{id:"adv-ind-safety-mgmt", cat:"safety",
+ title:{en:"Advanced Diploma in Industrial Safety Management", hi:"एडवांस्ड डिप्लोमा इन इंडस्ट्रियल सेफ्टी मैनेजमेंट"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹42,000", hi:"₹42,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Industrial Safety Fundamentals","Introduction to industrial safety, workplace hazards, safety regulations"],
+   ["Safety Equipment","PPE, safety devices, safety inspection"],
+   ["Hazard Identification","Chemical, mechanical and electrical hazards"],
+   ["Risk Assessment","Risk analysis methods, safety audit, accident prevention"],
+   ["Industrial Safety Laws","Safety regulations, workplace safety standards"],
+   ["Practical Training","Industrial safety inspection, safety drill, emergency management"]
+ ]},
+{id:"bsc-hse", cat:"safety",
+ title:{en:"B.Sc / B.A Health, Safety & Environment (HSE)", hi:"बी.एससी-बी.ए. हेल्थ सेफ्टी एंड एनवायरनमेंट (HSE)"},
+ duration:{en:"3 Years (6 Semesters)", hi:"3 वर्ष (6 सेमेस्टर)"},
+ fee:{en:"₹40,000 / Year (average)", hi:"₹40,000 / वर्ष (औसत)"},
+ elig:{en:"12th Pass (Any Stream)", hi:"12वीं उत्तीर्ण (किसी भी स्ट्रीम)"},
+ modules:[
+   ["Year 1","Introduction to HSE, safety management principles, environmental science, occupational health, industrial hygiene, hazard identification"],
+   ["Year 2","Environmental protection, waste management, pollution control, industrial safety, fire safety engineering, risk assessment"],
+   ["Year 3","Safety laws, environmental impact assessment, safety audit, disaster management, emergency response, final project / internship"]
+ ]},
+{id:"bsc-ind-safety-fire", cat:"safety",
+ title:{en:"B.Sc / B.A Industrial Safety & Fire Engineering", hi:"बी.एससी-बी.ए. इंडस्ट्रियल सेफ्टी एंड फायर इंजीनियरिंग"},
+ duration:{en:"3 Years (6 Semesters)", hi:"3 वर्ष (6 सेमेस्टर)"},
+ fee:{en:"₹35,000 / Year (average)", hi:"₹35,000 / वर्ष (औसत)"},
+ elig:{en:"12th Pass (Any Stream)", hi:"12वीं उत्तीर्ण (किसी भी स्ट्रीम)"},
+ modules:[
+   ["Year 1","Industrial safety fundamentals, workplace hazards, intro to fire engineering, occupational health & safety, industrial risk management"],
+   ["Year 2","Mechanical / electrical / chemical / construction safety, fire protection engineering, fire suppression systems, safety audit"],
+   ["Year 3","Industrial safety laws, accident investigation, environmental safety, advanced risk assessment, disaster management, industrial project / internship"]
+ ]},
+{id:"dip-hse", cat:"safety",
+ title:{en:"Diploma in Health, Safety & Environment (HSE)", hi:"डिप्लोमा इन हेल्थ, सेफ्टी एंड एनवायरनमेंट (HSE)"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"},
+ fee:{en:"₹40,000", hi:"₹40,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Workplace Safety","Hazard identification, risk assessment"],
+   ["Environmental Safety","Pollution control, waste management"],
+   ["Occupational Health","Workplace health hazards, industrial hygiene"],
+   ["Safety Laws","Industrial safety regulations, safety standards"],
+   ["Practical","Safety inspection, emergency management"]
+ ]},
+{id:"construction-safety", cat:"safety",
+ title:{en:"Construction Safety Course", hi:"कंस्ट्रक्शन सेफ्टी कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"},
+ fee:{en:"₹18,000", hi:"₹18,000"},
+ elig:{en:"10th Pass", hi:"10वीं उत्तीर्ण"},
+ modules:[
+   ["Construction Site Safety","Site hazards, safety regulations"],
+   ["Safety Equipment","Helmets, safety harness"],
+   ["Accident Prevention","Safety inspection, risk control"],
+   ["Emergency Procedures","First aid, rescue techniques"]
+ ]},
+{id:"bmlt", cat:"medical",
+ title:{en:"BMLT (Bachelor in Medical Lab Technology)", hi:"बीएमएलटी (मेडिकल लैब टेक्नोलॉजी में स्नातक)"},
+ duration:{en:"3 Years + Internship", hi:"3 वर्ष + इंटर्नशिप"},
+ fee:{en:"Yr 1: ₹62,750 · Yr 2: ₹54,000 · Yr 3: ₹54,000", hi:"वर्ष 1: ₹62,750 · वर्ष 2: ₹54,000 · वर्ष 3: ₹54,000"},
+ elig:{en:"12th Pass (Science)", hi:"12वीं उत्तीर्ण (विज्ञान)"},
+ modules:[
+   ["Year 1","Human anatomy & physiology, biochemistry I & II, basic microbiology, pathology I, lab basics & safety, computer in lab"],
+   ["Year 2","Hematology I & II, clinical biochemistry I & II, pathology II, microbiology III, immunology, histopathology, cytology, parasitology"],
+   ["Year 3","Advanced microbiology, blood banking, molecular biology, lab management, research methodology, advanced diagnostics, quality assurance, medical ethics & law"],
+   ["Internship (6 Months)","Hospital lab posting, blood/urine/stool/biopsy testing, report preparation"]
+ ]},
+{id:"medical-dresser", cat:"medical",
+ title:{en:"Certificate in Medical Dresser", hi:"सर्टिफिकेट इन मेडिकल ड्रेसर"},
+ duration:{en:"1 Year", hi:"1 वर्ष"},
+ fee:{en:"₹35,750 total", hi:"कुल ₹35,750"},
+ elig:{en:"10th Pass", hi:"10वीं उत्तीर्ण"},
+ modules:[
+   ["Semester 1","Basic human anatomy, first aid fundamentals, wound management I, bandaging techniques, infection control, practical"],
+   ["Semester 2","Advanced first aid, wound management II, emergency care (CPR), injection assistance, patient care, hospital duties, practical"],
+   ["Internship (2–3 Months)","Hospital/clinic posting, dressing & bandage practice, doctor assistance, real patient handling"]
+ ]},
+{id:"cms-ed", cat:"medical",
+ title:{en:"CMS & ED (Community Medical Services & Essential Drugs)", hi:"सीएमएस एंड ईडी (कम्युनिटी मेडिकल सर्विसेज एंड एसेंशियल ड्रग्स)"},
+ duration:{en:"18 Months + 6 Months Internship", hi:"18 महीने + 6 महीने इंटर्नशिप"},
+ fee:{en:"₹50,750 total", hi:"कुल ₹50,750"},
+ elig:{en:"10th Pass, minimum age 18", hi:"10वीं उत्तीर्ण, न्यूनतम आयु 18"},
+ modules:[
+   ["Phase 1 (Month 1–6)","Basic anatomy & physiology, first aid & emergency care, medical terminology, hygiene & infection control, practical"],
+   ["Phase 2 (Month 7–12)","General medicine basics, essential drugs knowledge, pathology basics, injection & dressing, primary health care, practical"],
+   ["Phase 3 (Month 13–18)","Advanced primary treatment, patient care & handling, OPD & clinic management, medical ethics & legal awareness, community health"],
+   ["Internship (6 Months)","Hospital/clinic training, field work in rural health camps, clinical exposure under doctor supervision"]
+ ]},
+{id:"ac-fridge-tech", cat:"trade",
+ title:{en:"AC & Refrigerator Technician", hi:"एसी एवं रेफ्रिजरेटर टेक्नीशियन"},
+ duration:{en:"6 Months", hi:"6 महीने"},
+ fee:{en:"₹18,000", hi:"₹18,000"},
+ elig:{en:"8th / 10th Pass", hi:"8वीं / 10वीं उत्तीर्ण"},
+ modules:[
+   ["Refrigeration Fundamentals","Refrigeration cycle, basic thermodynamics, types of refrigerants"],
+   ["Refrigerator & AC Systems","Single/double door refrigerator, deep freezer, window/split/portable AC"],
+   ["Electrical Components","Wiring, relays, capacitors, thermostat"],
+   ["Installation Techniques","AC installation, copper pipe fitting, gas charging, leak detection"],
+   ["Troubleshooting & Repair","Cooling problems, compressor fault, electrical fault diagnosis"],
+   ["Maintenance, Safety & Tools","Servicing, HVAC tools handling, safety procedures, PPE"],
+   ["Practical Training","Split AC installation, gas charging, pipe flaring, compressor replacement"]
+ ]},
+{id:"mobile-app-dev", cat:"trade",
+ title:{en:"Advanced Diploma in Mobile App Development (Android, iOS & Flutter)", hi:"एडवांस्ड डिप्लोमा इन मोबाइल ऐप डेवलपमेंट (एंड्रॉइड, iOS एवं फ्लटर)"},
+ duration:{en:"9 Months", hi:"9 महीने"},
+ fee:{en:"₹40,000", hi:"₹40,000"},
+ elig:{en:"12th Pass / basic computer knowledge", hi:"12वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"},
+ modules:[
+   ["Advanced Android","API integration, advanced UI, database integration"],
+   ["Advanced iOS","Swift advanced, iOS navigation, app deployment"],
+   ["Flutter Development","Dart programming, cross-platform apps"],
+   ["Backend Basics","Firebase, cloud database"],
+   ["Live Project (1.5 Months)","E-commerce app, booking app"]
+ ]},
+{id:"adv-arabic", cat:"language",
+ title:{en:"Advanced Diploma in Arabic Language", hi:"एडवांस्ड डिप्लोमा इन अरबी भाषा"},
+ duration:{en:"12 Months", hi:"12 महीने"},
+ fee:{en:"₹12,000", hi:"₹12,000"},
+ elig:{en:"12th Pass / Diploma in Arabic preferred", hi:"12वीं उत्तीर्ण / अरबी डिप्लोमा वरीयता"},
+ modules:[
+   ["Advanced Grammar","Complex sentence structures, advanced verb patterns, conditional sentences"],
+   ["Arabic Literature","Classical texts, poetry introduction, famous Arabic writers"],
+   ["Quranic & Islamic Arabic","Quranic vocabulary, tafsir basics, Islamic terminology"],
+   ["Professional Communication","Business Arabic, formal letter and email writing"],
+   ["Translation & Interpretation","Document translation, live interpretation, legal/business translation"],
+   ["Media & Journalism Arabic","News reading, TV/radio language, script writing"],
+   ["Final Project","Arabic presentation, translation project, oral exam"]
+ ]},
+{id:"dip-arabic", cat:"language",
+ title:{en:"Diploma in Arabic Language", hi:"डिप्लोमा इन अरबी भाषा"},
+ duration:{en:"6 Months", hi:"6 महीने"},
+ fee:{en:"₹8,000", hi:"₹8,000"},
+ elig:{en:"10+2 Pass / Basic Arabic preferred", hi:"10+2 उत्तीर्ण / बेसिक अरबी ज्ञान वरीयता"},
+ modules:[
+   ["Intermediate Grammar","Types of nouns, definite/indefinite nouns, possessive structure, adjectives"],
+   ["Verb System","Past & present tense, imperative verbs, conjugation"],
+   ["Sentence Structure","Nominal and verbal sentences, question formation"],
+   ["Reading Skills","Short stories, Quranic Arabic introduction, newspaper sentences"],
+   ["Speaking Practice","Daily conversation, role play, interview practice"],
+   ["Translation","Arabic to Hindi and Hindi to Arabic"]
+ ]},
+{id:"cert-arabic", cat:"language",
+ title:{en:"Certificate in Arabic Language (Basic)", hi:"सर्टिफिकेट इन अरबी भाषा (बेसिक)"},
+ duration:{en:"3 Months", hi:"3 महीने"},
+ fee:{en:"₹4,000", hi:"₹4,000"},
+ elig:{en:"10th Pass / Basic English or Hindi reading", hi:"10वीं उत्तीर्ण / बेसिक अंग्रेज़ी या हिंदी पठन"},
+ modules:[
+   ["Alphabet & Pronunciation","28 letters, joining rules, harakat, tanween"],
+   ["Basic Reading & Writing","Word formation, simple sentences, dictation, handwriting"],
+   ["Basic Grammar","Nouns, pronouns, gender, singular/dual/plural"],
+   ["Daily Conversation","Greetings, self introduction, asking questions"],
+   ["Vocabulary Building","Numbers, days, months, family words, basic verbs"]
+ ]},
+
+/* ---- Additional Fire / Safety short courses ---- */
+{id:"industrial-fire-safety-course", cat:"fire",
+ title:{en:"Industrial Fire & Safety Course", hi:"इंडस्ट्रियल फायर एंड सेफ्टी कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Industrial Safety","Industrial hazards, workplace safety"],
+   ["Fire Protection Systems","Fire hydrant system, sprinkler system"],
+   ["Safety Equipment","PPE equipment, safety inspection"],
+   ["Disaster Management","Emergency planning, accident prevention"]
+ ]},
+{id:"fire-safety-mgmt-course", cat:"fire",
+ title:{en:"Fire Safety Management Course", hi:"फायर सेफ्टी मैनेजमेंट कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹18,000", hi:"₹18,000"},
+ elig:{en:"10th Pass", hi:"10वीं उत्तीर्ण"},
+ modules:[
+   ["Fire Science","Fire triangle, types of fire"],
+   ["Fire Prevention","Fire hazards, risk assessment"],
+   ["Fire Fighting Equipment","Extinguishers, fire alarm systems"],
+   ["Emergency Response","Fire drill, evacuation procedures"]
+ ]},
+{id:"fireman-training-course", cat:"fire",
+ title:{en:"Fireman Training Course", hi:"फायरमैन ट्रेनिंग कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹22,000", hi:"₹22,000"},
+ elig:{en:"10th Pass + Physically fit", hi:"10वीं उत्तीर्ण + शारीरिक रूप से स्वस्थ"},
+ modules:[
+   ["Fire Fighting Techniques","Fire control methods, rescue operations"],
+   ["Fire Equipment","Fire hose, breathing apparatus"],
+   ["Rescue Training","Emergency rescue, casualty handling"],
+   ["Fire Drill","Practical fire fighting training"]
+ ]},
+{id:"mba-fire-industrial-safety", cat:"fire",
+ title:{en:"MBA in Fire & Industrial Safety", hi:"एमबीए इन फायर एंड इंडस्ट्रियल सेफ्टी"},
+ duration:{en:"2 Years (4 Semesters)", hi:"2 वर्ष (4 सेमेस्टर)"},
+ fee:{en:"₹60,000 / Year (average)", hi:"₹60,000 / वर्ष (औसत)"},
+ elig:{en:"Graduation in any stream, 45–50% marks; Fire & Safety / Engineering background preferred", hi:"किसी भी स्ट्रीम में स्नातक, 45–50% अंक; फायर एंड सेफ्टी / इंजीनियरिंग पृष्ठभूमि वरीयता"},
+ modules:[
+   ["Year 1 – Semester 1","Principles of management, organizational behaviour, business communication, managerial economics, intro to fire & industrial safety, safety management fundamentals"],
+   ["Year 1 – Semester 2","Workplace hazard identification, risk assessment techniques, fire science & behaviour, fire fighting equipment, occupational health & industrial hygiene"],
+   ["Year 2 – Semester 3","Environmental safety management, safety audit & inspection, construction safety management, disaster & emergency management, accident investigation"],
+   ["Year 2 – Semester 4","Advanced fire protection systems, HSE management systems, safety training & leadership, industrial safety laws, major project / internship"]
+ ]},
+
+/* ---- Additional Safety short courses ---- */
+{id:"disaster-emergency-mgmt", cat:"safety",
+ title:{en:"Disaster & Emergency Management Course", hi:"डिज़ास्टर एंड इमरजेंसी मैनेजमेंट कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹19,000", hi:"₹19,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Disaster Management","Natural disasters, man-made disasters"],
+   ["Emergency Response","Rescue techniques, evacuation planning"],
+   ["First Aid","Basic medical assistance, CPR training"],
+   ["Disaster Preparedness","Emergency planning, safety awareness"]
+ ]},
+{id:"hazard-mgmt-safety", cat:"safety",
+ title:{en:"Hazard Management & Safety Course", hi:"हैज़र्ड मैनेजमेंट एंड सेफ्टी कोर्स"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"},
+ elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Hazard Identification","Types of hazards, risk assessment"],
+   ["Chemical Safety","Chemical hazards, safety procedures"],
+   ["Safety Management","Workplace safety plan, safety inspection"],
+   ["Emergency Control","Hazard control methods"]
+ ]},
+
+/* ---- Additional Paramedical diagnostics diplomas ---- */
+{id:"ot-technician", cat:"medical",
+ title:{en:"Diploma in OT Technician", hi:"ओटी टेक्नीशियन डिप्लोमा"},
+ duration:{en:"2 Years", hi:"2 वर्ष"},
+ fee:{en:"Yr 1: ₹54,750 · Yr 2: ₹46,000", hi:"वर्ष 1: ₹54,750 · वर्ष 2: ₹46,000"},
+ elig:{en:"12th Pass", hi:"12वीं उत्तीर्ण"},
+ modules:[
+   ["Year 1","Human anatomy & physiology, intro to operation theatre, basic microbiology, sterilization & disinfection, surgical instruments I, anesthesia basics, OT equipment handling"],
+   ["Year 2","Surgical instruments II, surgical procedures, infection control, anesthesia technology, patient care in OT, emergency management (CPR), advanced OT techniques, hospital management"],
+   ["Internship (6 Months)","Hospital operation theatre posting, live surgery observation, surgeon & nurse assistance, instrument handling"]
+ ]},
+{id:"ultrasound-technician", cat:"medical",
+ title:{en:"Diploma in Ultrasound Technician", hi:"अल्ट्रासाउंड टेक्नीशियन डिप्लोमा"},
+ duration:{en:"2 Years", hi:"2 वर्ष"},
+ fee:{en:"Yr 1: ₹57,750 · Yr 2: ₹49,000", hi:"वर्ष 1: ₹57,750 · वर्ष 2: ₹49,000"},
+ elig:{en:"12th Pass (Science)", hi:"12वीं उत्तीर्ण (विज्ञान)"},
+ modules:[
+   ["Year 1","Human anatomy & physiology, basic physics of ultrasound, intro to sonography, abdomen sonography I, instrumentation, infection control"],
+   ["Year 2","Abdomen sonography II, obstetrics & gynecology sonography, Doppler ultrasound, small parts sonography, advanced imaging basics, medical ethics & law (PCPNDT rules)"],
+   ["Internship (6 Months)","Hospital radiology / sonography department, live case observation, doctor-assisted scanning, report coordination"]
+ ]},
+{id:"xray-technician", cat:"medical",
+ title:{en:"Diploma in X-Ray Technician", hi:"एक्स-रे टेक्नीशियन डिप्लोमा"},
+ duration:{en:"2 Years", hi:"2 वर्ष"},
+ fee:{en:"Yr 1: ₹52,750 · Yr 2: ₹44,000", hi:"वर्ष 1: ₹52,750 · वर्ष 2: ₹44,000"},
+ elig:{en:"12th Pass", hi:"12वीं उत्तीर्ण"},
+ modules:[
+   ["Year 1","Human anatomy & physiology, basics of radiology, radiation physics, radiation safety, radiographic techniques I, dark room technique, equipment handling"],
+   ["Year 2","Radiographic techniques II, special radiography (contrast studies), digital radiography (CR/DR/PACS), radiographic pathology, quality control, CT/MRI basics"],
+   ["Internship (3–6 Months)","Hospital radiology department training, live X-ray exposure, patient positioning, report coordination with doctor"]
+ ]},
+{id:"dmlt", cat:"medical",
+ title:{en:"DMLT (Diploma in Medical Laboratory Technology)", hi:"डीएमएलटी (मेडिकल लेबोरेटरी टेक्नोलॉजी डिप्लोमा)"},
+ duration:{en:"2 Years + Internship", hi:"2 वर्ष + इंटर्नशिप"},
+ fee:{en:"Yr 1: ₹52,750 · Yr 2: ₹44,000", hi:"वर्ष 1: ₹52,750 · वर्ष 2: ₹44,000"},
+ elig:{en:"12th Pass (Science)", hi:"12वीं उत्तीर्ण (विज्ञान)"},
+ modules:[
+   ["Year 1","Human anatomy & physiology, biochemistry, basic pathology, microbiology, lab instruments handling"],
+   ["Year 2","Hematology, clinical biochemistry, histopathology, blood banking"],
+   ["Internship (6 Months)","Hospital lab training, real sample testing"]
+ ]},
+
+/* ---- Additional Technical Trade courses ---- */
+{id:"dip-mobile-app-dev", cat:"trade",
+ title:{en:"Diploma in Mobile App Development (Android + iOS)", hi:"मोबाइल ऐप डेवलपमेंट डिप्लोमा (एंड्रॉइड + iOS)"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹30,000", hi:"₹30,000"},
+ elig:{en:"10+2", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Android Development","Activities & intents, recycler view, app navigation"],
+   ["iOS Development","Swift programming, iOS interface design, basic iPhone apps"],
+   ["Mobile UI/UX Design","Material design, iOS design principles"],
+   ["Database Basics","SQLite, data storage"],
+   ["Live Project (1 Month)","Notes app, to-do app"]
+ ]},
+{id:"hvac-technician", cat:"trade",
+ title:{en:"HVAC Technician Course", hi:"एचवीएसी टेक्नीशियन कोर्स"},
+ duration:{en:"1 Year (12 Months)", hi:"1 वर्ष (12 महीने)"}, fee:{en:"₹35,000", hi:"₹35,000"},
+ elig:{en:"10th Pass / 12th Pass", hi:"10वीं / 12वीं उत्तीर्ण"},
+ modules:[
+   ["Refrigeration Fundamentals","HVAC system intro, refrigeration cycle, refrigerants, thermodynamics"],
+   ["Air Conditioning Systems","Window, split, central AC, VRV/VRF systems"],
+   ["HVAC Components","Compressor, condenser, evaporator, expansion valve"],
+   ["Electrical Components","Wiring, relays, contactors, thermostats, control systems"],
+   ["Installation & Maintenance","AC installation, copper pipe fitting, gas charging, system testing"],
+   ["Troubleshooting & Repair","Fault diagnosis, compressor problems, electrical faults"],
+   ["Ventilation Systems","Air flow systems, ducting, air quality control"],
+   ["Safety & Tools","HVAC tools handling, safety standards, PPE"]
+ ]},
+{id:"laptop-desktop-tv-tech", cat:"trade",
+ title:{en:"Laptop, Desktop & Television Technician with Assembly", hi:"लैपटॉप, डेस्कटॉप एवं टेलीविज़न टेक्नीशियन (असेंबली सहित)"},
+ duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹30,000", hi:"₹30,000"},
+ elig:{en:"10th Pass / 12th Pass", hi:"10वीं / 12वीं उत्तीर्ण"},
+ modules:[
+   ["Computer Fundamentals & Hardware","Motherboard, CPU, RAM/ROM, hard disk/SSD, power supply"],
+   ["Desktop Assembly","PC parts identification, assembly, BIOS configuration, OS installation"],
+   ["Laptop Hardware & Repair","Laptop architecture, disassembly/assembly, keyboard/screen/battery repair"],
+   ["Television Technology & Repair","LED TV components, display panel, power/T-Con board, common faults"],
+   ["Networking Basics","LAN setup, router configuration, internet sharing"],
+   ["Practical Training","Desktop assembly, laptop repair, Windows installation, LED TV fault repair"]
+ ]},
+{id:"mobile-technician-assembly", cat:"trade",
+ title:{en:"Mobile Technician & Assembly", hi:"मोबाइल टेक्नीशियन एवं असेंबली"},
+ duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹18,000", hi:"₹18,000"},
+ elig:{en:"8th Pass / 10th Pass", hi:"8वीं / 10वीं उत्तीर्ण"},
+ modules:[
+   ["Mobile Technology Fundamentals","Smartphone architecture, hardware components"],
+   ["Disassembly & Assembly","Opening techniques, component identification"],
+   ["Hardware Repair","Display, battery, charging port, speaker/mic replacement"],
+   ["Chip Level Repairing","Soldering, IC removal & replacement, motherboard repair basics"],
+   ["Software Repair","Android software installation, firmware flashing, unlocking devices"],
+   ["Troubleshooting & Tools","Power/charging/network issues, multimeter, soldering station, hot air gun"]
+ ]},
+{id:"prof-mobile-app-ai", cat:"trade",
+ title:{en:"Professional Diploma in Mobile App & AI Development", hi:"प्रोफेशनल डिप्लोमा इन मोबाइल ऐप एंड एआई डेवलपमेंट"},
+ duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹60,000", hi:"₹60,000"},
+ elig:{en:"10+2", hi:"10+2 उत्तीर्ण"},
+ modules:[
+   ["Advanced Mobile Development","Complex app architecture, performance optimization"],
+   ["Backend Development","Firebase authentication, cloud database, push notifications"],
+   ["AI Integration","AI chatbot, image recognition, voice assistant integration"],
+   ["App Deployment","Play Store and App Store publishing"],
+   ["Live Project (2 Months)","Startup-level mobile app, AI-powered mobile application"]
+ ]},
+
+/* ---- IT & Digital Skills (price-list courses; detailed module-wise syllabus available at the admission office) ---- */
+{id:"cert-graphics-designer", cat:"digital", title:{en:"Certificate in Graphics Designer (CGD)", hi:"सर्टिफिकेट इन ग्राफिक्स डिज़ाइनर (CGD)"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹12,000", hi:"₹12,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Graphic design fundamentals and core design tools"]]},
+{id:"dip-graphics-ai", cat:"digital", title:{en:"Diploma in Graphics Design with AI (DGD)", hi:"डिप्लोमा इन ग्राफिक्स डिज़ाइन विद एआई (DGD)"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 Pass / Basic computer knowledge", hi:"10+2 उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Graphic design with AI-assisted design tools"]]},
+{id:"adv-dip-graphics-motion", cat:"digital", title:{en:"Advance Diploma in Graphics, AI & Motion Design (ADGAM)", hi:"एडवांस्ड डिप्लोमा इन ग्राफिक्स, एआई एंड मोशन डिज़ाइन (ADGAM)"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹40,000", hi:"₹40,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Advanced graphics, AI design tools and motion design"]]},
+{id:"master-dip-graphics-video", cat:"digital", title:{en:"Master Diploma in Graphics, AI, Motion & Video Editing (MDGMV)", hi:"मास्टर डिप्लोमा इन ग्राफिक्स, एआई, मोशन एंड वीडियो एडिटिंग (MDGMV)"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹60,000", hi:"₹60,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Graphics, motion design, AI tools and professional video editing"]]},
+{id:"cert-video-editing-ai", cat:"digital", title:{en:"Certificate in Video Editing & AI Tools", hi:"सर्टिफिकेट इन वीडियो एडिटिंग एंड एआई टूल्स"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹10,000", hi:"₹10,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Video editing fundamentals with AI-assisted tools"]]},
+{id:"dip-video-editing-motion-ai", cat:"digital", title:{en:"Diploma in Professional Video Editing, Motion & AI", hi:"डिप्लोमा इन प्रोफेशनल वीडियो एडिटिंग, मोशन एंड एआई"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"}, elig:{en:"10+2 Pass / Basic computer knowledge", hi:"10+2 उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Professional editing, motion graphics and AI tools"]]},
+{id:"adv-dip-video-vfx-ai", cat:"digital", title:{en:"Advance Diploma in Video Editing, VFX & AI Content Creation", hi:"एडवांस्ड डिप्लोमा इन वीडियो एडिटिंग, VFX एंड एआई कंटेंट क्रिएशन"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹35,000", hi:"₹35,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Advanced video editing, VFX and AI content creation"]]},
+{id:"cert-2d-animation", cat:"digital", title:{en:"Certificate in 2D Animation", hi:"सर्टिफिकेट इन 2D एनिमेशन"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹15,000", hi:"₹15,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","2D animation fundamentals"]]},
+{id:"dip-2d-animation", cat:"digital", title:{en:"Diploma in 2D Animation", hi:"डिप्लोमा इन 2D एनिमेशन"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹30,000", hi:"₹30,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","2D animation techniques and production"]]},
+{id:"adv-dip-2d-3d-animation", cat:"digital", title:{en:"Advance Diploma in 2D & Intro 3D Animation", hi:"एडवांस्ड डिप्लोमा इन 2D एंड इंट्रो 3D एनिमेशन"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹60,000", hi:"₹60,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","2D animation plus introductory 3D animation"]]},
+{id:"prof-dip-3d-vfx", cat:"digital", title:{en:"Professional Diploma in 3D Animation & VFX", hi:"प्रोफेशनल डिप्लोमा इन 3D एनिमेशन एंड VFX"}, duration:{en:"18 Months", hi:"18 महीने"}, fee:{en:"₹90,000", hi:"₹90,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","3D animation and visual effects production"]]},
+{id:"adv-dip-animation-vfx-game", cat:"digital", title:{en:"Advance Diploma in Animation, VFX & Game Design", hi:"एडवांस्ड डिप्लोमा इन एनिमेशन, VFX एंड गेम डिज़ाइन"}, duration:{en:"2 Years", hi:"2 वर्ष"}, fee:{en:"₹1,40,000", hi:"₹1,40,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Animation, VFX and game design pathway"]]},
+{id:"bachelor-animation-vfx-film", cat:"digital", title:{en:"Bachelor Program in Animation, VFX & Digital Film Making", hi:"बैचलर प्रोग्राम इन एनिमेशन, VFX एंड डिजिटल फिल्म मेकिंग"}, duration:{en:"3 Years", hi:"3 वर्ष"}, fee:{en:"₹3,00,000", hi:"₹3,00,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Full degree pathway in animation, VFX and digital film making"]]},
+{id:"digital-marketing-foundation", cat:"digital", title:{en:"Digital Marketing Foundation", hi:"डिजिटल मार्केटिंग फाउंडेशन"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹12,000", hi:"₹12,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Digital marketing basics"]]},
+{id:"social-media-marketing", cat:"digital", title:{en:"Social Media Marketing Specialist", hi:"सोशल मीडिया मार्केटिंग स्पेशलिस्ट"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 Pass / Basic computer knowledge", hi:"10+2 उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Social media strategy and campaign management"]]},
+{id:"seo-performance-marketing", cat:"digital", title:{en:"SEO & Performance Marketing", hi:"एसईओ एंड परफॉरमेंस मार्केटिंग"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹45,000", hi:"₹45,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Search engine optimization and paid performance marketing"]]},
+{id:"adv-digital-marketing-master", cat:"digital", title:{en:"Advance Digital Marketing Master", hi:"एडवांस्ड डिजिटल मार्केटिंग मास्टर"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹65,000", hi:"₹65,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Comprehensive digital marketing mastery program"]]},
+{id:"cert-android-app-dev", cat:"digital", title:{en:"Certificate in Android App Development (CAAD)", hi:"सर्टिफिकेट इन एंड्रॉइड ऐप डेवलपमेंट (CAAD)"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹15,000", hi:"₹15,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Android app development basics"]]},
+{id:"cert-ios-app-dev", cat:"digital", title:{en:"Certificate in iOS App Development (CIAD)", hi:"सर्टिफिकेट इन iOS ऐप डेवलपमेंट (CIAD)"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹18,000", hi:"₹18,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","iOS app development basics"]]},
+{id:"cert-web-designing", cat:"digital", title:{en:"Certificate in Web Designing", hi:"सर्टिफिकेट इन वेब डिज़ाइनिंग"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹10,000", hi:"₹10,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Web design fundamentals (HTML/CSS)"]]},
+{id:"dip-frontend-dev", cat:"digital", title:{en:"Diploma in Frontend Development", hi:"डिप्लोमा इन फ्रंटएंड डेवलपमेंट"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Frontend web development"]]},
+{id:"adv-dip-frontend-dev", cat:"digital", title:{en:"Advance Diploma in Frontend Development", hi:"एडवांस्ड डिप्लोमा इन फ्रंटएंड डेवलपमेंट"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Advanced frontend frameworks and tools"]]},
+{id:"cert-php-web-dev", cat:"digital", title:{en:"Certificate in PHP Web Development", hi:"सर्टिफिकेट इन PHP वेब डेवलपमेंट"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","PHP-based web development"]]},
+{id:"dip-python-web-dev", cat:"digital", title:{en:"Diploma in Python Web Development", hi:"डिप्लोमा इन पायथन वेब डेवलपमेंट"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Python-based web development"]]},
+{id:"adv-backend-nodejs", cat:"digital", title:{en:"Advance Backend Development (Node.js)", hi:"एडवांस्ड बैकएंड डेवलपमेंट (Node.js)"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Backend development with Node.js"]]},
+{id:"dip-full-stack-web-dev", cat:"digital", title:{en:"Diploma in Full Stack Web Development", hi:"डिप्लोमा इन फुल स्टैक वेब डेवलपमेंट"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Full stack web development"]]},
+{id:"adv-dip-mern-stack", cat:"digital", title:{en:"Advance Diploma in MERN Stack Development", hi:"एडवांस्ड डिप्लोमा इन MERN स्टैक डेवलपमेंट"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹35,000", hi:"₹35,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","MongoDB, Express, React, Node.js stack"]]},
+{id:"prof-full-stack-program", cat:"digital", title:{en:"Professional Full Stack Developer Program", hi:"प्रोफेशनल फुल स्टैक डेवलपर प्रोग्राम"}, duration:{en:"18 Months", hi:"18 महीने"}, fee:{en:"₹45,000", hi:"₹45,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Comprehensive full stack developer training"]]},
+{id:"master-full-stack-ai", cat:"digital", title:{en:"Master Program in Full Stack & AI Web Development", hi:"मास्टर प्रोग्राम इन फुल स्टैक एंड एआई वेब डेवलपमेंट"}, duration:{en:"2 Years", hi:"2 वर्ष"}, fee:{en:"₹70,000", hi:"₹70,000"}, elig:{en:"10+2 / Computer knowledge", hi:"10+2 / कंप्यूटर ज्ञान"}, modules:[["Track","Full stack development with AI integration"]]},
+{id:"cert-ui-ux", cat:"digital", title:{en:"Certificate in UI/UX Design", hi:"सर्टिफिकेट इन UI/UX डिज़ाइन"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹15,000", hi:"₹15,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","UI/UX design fundamentals"]]},
+{id:"dip-ui-ux", cat:"digital", title:{en:"Diploma in UI/UX Design", hi:"डिप्लोमा इन UI/UX डिज़ाइन"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹25,000", hi:"₹25,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","UI/UX design process and tools"]]},
+{id:"adv-dip-ui-ux", cat:"digital", title:{en:"Advance Diploma in UI/UX Design", hi:"एडवांस्ड डिप्लोमा इन UI/UX डिज़ाइन"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹45,000", hi:"₹45,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Advanced UI/UX design and prototyping"]]},
+{id:"cert-game-design", cat:"digital", title:{en:"Certificate in Game Design", hi:"सर्टिफिकेट इन गेम डिज़ाइन"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹20,000", hi:"₹20,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Game design fundamentals"]]},
+{id:"dip-game-development", cat:"digital", title:{en:"Diploma in Game Development", hi:"डिप्लोमा इन गेम डेवलपमेंट"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹35,000", hi:"₹35,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Game development fundamentals"]]},
+{id:"adv-dip-game-development", cat:"digital", title:{en:"Advance Diploma in Game Development", hi:"एडवांस्ड डिप्लोमा इन गेम डेवलपमेंट"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹60,000", hi:"₹60,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Advanced game development"]]},
+{id:"cert-cyber-security", cat:"digital", title:{en:"Certificate in Cyber Security", hi:"सर्टिफिकेट इन साइबर सिक्योरिटी"}, duration:{en:"6 Months", hi:"6 महीने"}, fee:{en:"₹45,000", hi:"₹45,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Cyber security fundamentals"]]},
+{id:"dip-cyber-forensic", cat:"digital", title:{en:"Diploma in Cyber Forensic", hi:"डिप्लोमा इन साइबर फॉरेंसिक"}, duration:{en:"9 Months", hi:"9 महीने"}, fee:{en:"₹65,000", hi:"₹65,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Cyber forensic investigation techniques"]]},
+{id:"adv-dip-cyber-forensic", cat:"digital", title:{en:"Advance Diploma in Cyber Forensic", hi:"एडवांस्ड डिप्लोमा इन साइबर फॉरेंसिक"}, duration:{en:"15 Months", hi:"15 महीने"}, fee:{en:"₹80,000", hi:"₹80,000"}, elig:{en:"10+2 Pass", hi:"10+2 उत्तीर्ण"}, modules:[["Track","Advanced cyber forensics and incident response"]]},
+{id:"adca", cat:"digital", title:{en:"Advance Diploma in Computer Application (ADCA)", hi:"एडवांस्ड डिप्लोमा इन कंप्यूटर एप्लीकेशन (ADCA)"}, duration:{en:"12 Months", hi:"12 महीने"}, fee:{en:"₹2,999", hi:"₹2,999"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Core computer applications and office tools"]]},
+{id:"adv-excel-ai", cat:"digital", title:{en:"Advance Excel with AI Course", hi:"एडवांस्ड एक्सेल विद एआई कोर्स"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹8,000", hi:"₹8,000"}, elig:{en:"10th Pass / Basic computer knowledge", hi:"10वीं उत्तीर्ण / बेसिक कंप्यूटर ज्ञान"}, modules:[["Track","Advanced Excel with AI-assisted features"]]},
+{id:"prof-tally-gst-ai", cat:"digital", title:{en:"Professional Tally with GST & AI", hi:"प्रोफेशनल टैली विद जीएसटी एंड एआई"}, duration:{en:"3 Months", hi:"3 महीने"}, fee:{en:"₹9,000", hi:"₹9,000"}, elig:{en:"10+2 / Commerce student preferred", hi:"10+2 / कॉमर्स छात्र वरीयता"}, modules:[["Track","Tally accounting with GST and AI features"]]}
+];
+
+/* ---------------- State ---------------- */
+let lang = "en";
+let activeCat = "all";
+let searchTerm = "";
+
+/* ---------------- Render helpers ---------------- */
+function applyStrings(){
+  const dict = STRINGS[lang];
+  document.body.setAttribute("lang-active", lang);
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const key = el.getAttribute("data-t");
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-tph]").forEach(el=>{
+    const key = el.getAttribute("data-tph");
+    if(dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+  });
+  document.getElementById("statCourses").textContent = COURSES.length + "+";
+  document.getElementById("statCats").textContent = Object.keys(CATS).length;
+}
+
+function buildPills(){
+  const dict = STRINGS[lang];
+  const wrap = document.getElementById("catPills");
+  wrap.innerHTML = "";
+  const allPill = document.createElement("button");
+  allPill.className = "pill" + (activeCat==="all" ? " active" : "");
+  allPill.innerHTML = `${dict.catAll} <span class="count">${COURSES.length}</span>`;
+  allPill.onclick = ()=>{ activeCat="all"; renderAll(); };
+  wrap.appendChild(allPill);
+  Object.keys(CATS).forEach(key=>{
+    const count = COURSES.filter(c=>c.cat===key).length;
+    const p = document.createElement("button");
+    p.className = "pill" + (activeCat===key ? " active" : "");
+    p.innerHTML = `${CATS[key][lang]} <span class="count">${count}</span>`;
+    p.onclick = ()=>{ activeCat = key; renderAll(); };
+    wrap.appendChild(p);
+  });
+}
+
+function buildCards(){
+  const dict = STRINGS[lang];
+  const grid = document.getElementById("courseGrid");
+  const empty = document.getElementById("emptyState");
+  grid.innerHTML = "";
+  const term = searchTerm.trim().toLowerCase();
+  const filtered = COURSES.filter(c=>{
+    const matchCat = activeCat==="all" || c.cat===activeCat;
+    const matchTerm = !term || c.title.en.toLowerCase().includes(term) || c.title.hi.includes(term);
+    return matchCat && matchTerm;
+  });
+  empty.style.display = filtered.length ? "none" : "block";
+  filtered.forEach(c=>{
+    const cat = CATS[c.cat];
+    const card = document.createElement("div");
+    card.className = "course-card";
+    card.innerHTML = `
+      <div class="course-top">
+        <span class="cat-tag" style="background:${cat.bg}; color:${cat.color};">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="${cat.color}" stroke-width="2">${cat.icon}</svg>
+          ${cat[lang]}
+        </span>
+        <div class="course-title">${c.title[lang]}</div>
+      </div>
+      <div class="stub">
+        <div><b>${dict.durationL}</b><span>${c.duration[lang]}</span></div>
+        <div><b>${dict.feeL}</b><span>${c.fee[lang]}</span></div>
+      </div>
+      <div class="course-foot">
+        <span class="elig">${c.elig[lang]}</span>
+        <button class="expand-btn" data-id="${c.id}">${dict.viewSyllabus}</button>
+      </div>
+    `;
+    card.querySelector(".expand-btn").onclick = ()=> openModal(c.id);
+    grid.appendChild(card);
+  });
+}
+
+function renderAll(){
+  applyStrings();
+  buildPills();
+  buildCards();
+}
+
+/* ---------------- Modal ---------------- */
+function openModal(id){
+  const c = COURSES.find(x=>x.id===id);
+  if(!c) return;
+  const dict = STRINGS[lang];
+  const cat = CATS[c.cat];
+  const overlay = document.getElementById("modalOverlay");
+  document.getElementById("modalHead").style.background = cat.color;
+  document.getElementById("modalTitle").textContent = c.title[lang];
+  document.getElementById("modalStats").innerHTML = `
+    <div><b>${dict.durationL}</b><span>${c.duration[lang]}</span></div>
+    <div><b>${dict.feeL}</b><span>${c.fee[lang]}</span></div>
+    <div><b>${dict.eligL}</b><span>${c.elig[lang]}</span></div>
+  `;
+  const modBox = document.getElementById("modalModules");
+  modBox.innerHTML = "";
+  c.modules.forEach(([title, points])=>{
+    const div = document.createElement("div");
+    div.className = "module";
+    div.style.borderLeftColor = cat.color;
+    div.innerHTML = `<b>${title}</b><span>${points}</span>`;
+    modBox.appendChild(div);
+  });
+  overlay.classList.add("open");
+}
+document.getElementById("modalClose").onclick = ()=> document.getElementById("modalOverlay").classList.remove("open");
+document.getElementById("modalOverlay").addEventListener("click", (e)=>{
+  if(e.target.id === "modalOverlay") e.currentTarget.classList.remove("open");
+});
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "Escape") document.getElementById("modalOverlay").classList.remove("open");
+});
+
+/* ---------------- Controls ---------------- */
+document.getElementById("btnEN").onclick = ()=>{
+  lang="en";
+  document.getElementById("btnEN").classList.add("active");
+  document.getElementById("btnHI").classList.remove("active");
+  renderAll();
+};
+document.getElementById("btnHI").onclick = ()=>{
+  lang="hi";
+  document.getElementById("btnHI").classList.add("active");
+  document.getElementById("btnEN").classList.remove("active");
+  renderAll();
+};
+document.getElementById("searchInput").addEventListener("input", (e)=>{
+  searchTerm = e.target.value;
+  buildCards();
+});
+document.getElementById("navToggle").onclick = ()=>{
+  document.getElementById("mainNav").classList.toggle("open");
+};
+
+/* ---------------- Init ---------------- */
+renderAll();
+</script>
+</body>
+</html>
